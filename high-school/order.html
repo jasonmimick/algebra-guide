@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order doesn't matter · Algebra, decoded (high school)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Big idea 4</p>
+<h1>Order doesn't matter</h1>
+<div class="story"><b>Picture this</b>You and a friend are on a bus with no signal, both liking the same post. When you get signal back, both phones sync. Updates can arrive in any order, and sometimes twice. How do the phones avoid getting the like count wrong?</div>
+<div data-widget="twophones"></div>
+<h2>What made rule 2 work</h2>
+<p>Rule 2 keeps a separate count for each phone and combines them by taking the bigger number for each phone. That combine step has three useful properties:</p>
+<ul>
+<li>order doesn't matter (a ∘ b = b ∘ a), called <strong>commutative</strong>;</li>
+<li>brackets don't matter (<a href="split.html">big idea 1</a>);</li>
+<li>doing it twice changes nothing (<a href="twice.html">big idea 3</a>).</li>
+</ul>
+<div class="rule"><b>The rule</b><p>If the way phones combine their data is commutative, associative and idempotent, every phone ends up showing the same thing, whatever order the updates arrive in.</p></div>
+<p>Not everything is commutative. Putting on socks then shoes is different from shoes then socks. And on the <a href="undo.html">undo page</a>, rotate-then-flip gives a different picture from flip-then-rotate.</p>
+<div class="tldr2"><b>In two sentences</b><p>An operation is commutative when order doesn't matter, like addition. When phones sync, combining data in a way that ignores order, brackets and repeats means everyone ends up seeing the same thing.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+<script src="assets/more.js"></script>
+</body>
+</html>

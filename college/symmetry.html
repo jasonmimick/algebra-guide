@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symmetry · Algebra for CS students</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Clocks and symmetry</p>
+<h1>Symmetry</h1>
+
+<div class="story"><b>Picture this</b>Your photo app has two buttons: "rotate 90°" and "flip". Press them in any order, as many times as you like. How many genuinely different results can you get? And how could the app spot that two photos in your library are the same picture, one of them scanned sideways?</div>
+
+<h2>Try it</h2>
+<div data-widget="square"></div>
+
+<h2>What's going on</h2>
+<p>However many times you press the buttons, there are only <strong>8</strong> possible results: 4 rotations, and each of those flipped. Any long sequence of presses equals one of those 8. These 8 moves form a <strong>group</strong>: you can combine them, there's a "do nothing" move, and every move can be undone (<a href="undo.html">undo</a>).</p>
+<p>One surprise: order matters. Rotate-then-flip is not the same as flip-then-rotate. The bottom of the widget shows both. So this group is not commutative, unlike the clock.</p>
+
+<div class="rule"><b>The rule</b>
+<p>The <strong>symmetries</strong> of an object are the moves that leave it looking the same. They always form a group.</p>
+<p>Any sequence of moves collapses to a single move, so you can store the net effect instead of the whole history.</p>
+</div>
+
+<h2>Spotting the same photo, turned</h2>
+<p>To check whether two photos match up to rotation and flipping, make all 8 versions of each, compute a fingerprint (hash) for each version, and keep the smallest. Two photos that are the same picture turned get the same smallest fingerprint:</p>
+<pre><code>def fingerprint(photo):
+    versions = all_8_rotations_and_flips(photo)
+    return min(hash_of(v) for v in versions)   # same for all 8 versions</code></pre>
+<p>The same trick works whenever you want to ignore some kind of change. Anagrams are the same word with its letters reordered, so compare <code>sorted(word)</code>. A tune is the same in any key, so compare the gaps between notes.</p>
+
+<h2>Where symmetry groups show up</h2>
+<table>
+<tr><th>Object</th><th>Its symmetries</th><th>How many</th></tr>
+<tr><td>Square photo</td><td>rotations and flips</td><td>8</td></tr>
+<tr><td>A list of n items</td><td>all shuffles</td><td>n! (52! for a deck of cards)</td></tr>
+<tr><td>Rubik's cube</td><td>all reachable positions</td><td>about 4.3 × 10¹⁹</td></tr>
+<tr><td>A 3D object in a game</td><td>rotations in space</td><td>infinitely many (stored as quaternions)</td></tr>
+</table>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li>Image libraries reduce any chain of rotate/flip commands to one of these 8 before touching pixels; phone photos store which one in their EXIF orientation tag.</li>
+<li>Duplicate detection, anagram grouping, puzzle solvers that skip positions equal up to symmetry.</li>
+<li>Graphics and robotics, where 3D rotations form a group.</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>The moves that leave something looking the same, like the 8 ways to rotate and flip a square, always form a group: they combine, they can be undone, and any sequence of them equals a single move. Pick one standard version from all the moved copies and you have a fingerprint that ignores exactly that kind of change.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+</body>
+</html>

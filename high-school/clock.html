@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock math · Algebra, decoded (high school)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Using the ideas</p>
+<h1>Clock math</h1>
+<div class="story"><b>Picture this</b>It's 10 pm. What time will it be in 5 hours? Not 15 o'clock but 3 am, because clocks wrap around after 12. Computers wrap around constantly: playlists loop, game characters walk off one edge of the screen and reappear on the other, and days of the week repeat.</div>
+<p>Math with wrap-around is called <strong>modular arithmetic</strong>. "15 mod 12 = 3" means: divide by 12 and keep the remainder. In most programming languages it's written <code>15 % 12</code>.</p>
+<h2>The playlist puzzle</h2>
+<p>A playlist has 12 songs. Instead of random shuffle, it jumps ahead k songs each time, wrapping around. Does it play every song?</p>
+<div data-widget="generators"></div>
+<div class="rule"><b>The rule</b><p>Jumping by k around a clock with n positions visits every position exactly when k and n have no common factor except 1.</p></div>
+<p>So jumping by 5 or 7 works for 12 songs, but jumping by 4 gets stuck on just 3 songs (0, 4, 8). If the number of positions is <strong>prime</strong>, every jump size works. That's one reason prime numbers show up so often in computer science.</p>
+<div class="tldr2"><b>In two sentences</b><p>Clock math wraps numbers around after reaching n, the way 10 pm plus 5 hours is 3 am. Jumping k steps at a time around a clock of n visits every spot only when k and n have no common factor, which is why programmers like prime numbers.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+<script src="assets/more.js"></script>
+</body>
+</html>

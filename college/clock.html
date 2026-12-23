@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock arithmetic · Algebra for CS students</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Clocks and symmetry</p>
+<h1>Clock arithmetic</h1>
+
+<div class="story"><b>Picture this</b>Your playlist has 12 songs. You write a "shuffle" that, instead of picking randomly, jumps ahead k songs each time, wrapping around at the end. With k = 5 it plays every song before repeating. With k = 4 it keeps replaying the same three songs. Why?</div>
+
+<h2>Wrapping around: mod</h2>
+<p>When a number wraps around after reaching n, you are working <strong>mod n</strong>. It's 10 pm; 5 hours later it's 3 am, because 10 + 5 = 15, and 15 mod 12 = 3. In code it's <code>%</code>, written as <code>(i + k) % 12</code>.</p>
+
+<h2>Try it</h2>
+<div data-widget="generators"></div>
+
+<h2>What's going on</h2>
+<p>Jumping by k reaches every position exactly when k and n share no common factor (gcd(k, n) = 1). 5 and 12 share nothing, so k = 5 visits all 12 songs. 4 and 12 share a factor of 4, so k = 4 only ever reaches the positions that are multiples of 4: 0, 4, 8.</p>
+
+<div class="rule"><b>The rule</b>
+<p>In arithmetic mod n, stepping by k visits n ÷ gcd(k, n) different positions. It covers everything exactly when gcd(k, n) = 1.</p>
+</div>
+
+<p>The positions you reach (like 0, 4, 8) always form a smaller "clock" that is closed under adding, and its size always divides 12. This is the simplest example of a <strong>subgroup</strong>.</p>
+
+<h2>Why programmers like prime numbers</h2>
+<p>If n is prime, <em>every</em> step size except 0 shares no factor with n, so every step size visits everything. That's why hash tables often use a prime number of buckets: a probe sequence that jumps by a fixed step can't get stuck in a small loop.</p>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li>Circular buffers, round-robin scheduling and array indices that wrap: <code>(i + 1) % n</code>.</li>
+<li>Hash tables: <code>hash(key) % buckets</code>.</li>
+<li>Cryptography, which is clock arithmetic with enormous clocks (<a href="secrets.html">secret codes</a>).</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>Clock arithmetic is arithmetic that wraps around at n, written with % in code. Jumping by k around a clock of size n hits every position exactly when k and n share no common factor, which is why primes show up in hash tables and shuffles.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+</body>
+</html>

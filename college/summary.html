@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two sentences each · Algebra for CS students</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Wrap-up</p>
+<h1>Everything in two sentences</h1>
+<p class="lede">If someone asks you what abstract algebra has to do with computer science, this is what to say.</p>
+
+<div class="tldr"><h3><a href="split.html">Splitting the work</a></h3>
+<p>If where you put the brackets doesn't change the answer, you can split a big calculation into pieces, hand them out, and combine the results. Addition and max work this way; subtraction and averages don't, unless you carry extra information like (total, count).</p></div>
+
+<div class="tldr"><h3><a href="undo.html">Undo</a></h3>
+<p>A step is undoable when it loses no information, like rotating a photo, and not undoable when it throws information away, like turning it black and white. A group is a set of steps where every step can be undone, which is what makes Ctrl+Z, rollbacks and "subtract to get a range" possible.</p></div>
+
+<div class="tldr"><h3><a href="twice.html">Doing it twice</a></h3>
+<p>An operation is idempotent if doing it twice has the same effect as doing it once, like pressing an elevator button. Since networks and impatient users repeat things all the time, every database write should be written that way, usually by giving each action a unique ID.</p></div>
+
+<div class="tldr"><h3><a href="order.html">Order doesn't matter</a></h3>
+<p>An operation is commutative if order doesn't matter, like adding numbers. When phones or servers sync, a combine step that ignores order, brackets and repeats makes every device end up with the same data, with no central referee.</p></div>
+
+<div class="tldr"><h3><a href="clock.html">Clock arithmetic</a></h3>
+<p>Clock arithmetic is arithmetic that wraps around at n, written with % in code. Jumping by k around a clock of size n hits every position exactly when k and n share no common factor, which is why primes show up in hash tables and shuffles.</p></div>
+
+<div class="tldr"><h3><a href="symmetry.html">Symmetry</a></h3>
+<p>The moves that leave something looking the same, like the 8 ways to rotate and flip a square, always form a group: they combine, they can be undone, and any sequence of them equals a single move. Pick one standard version from all the moved copies and you have a fingerprint that ignores exactly that kind of change.</p></div>
+
+<div class="tldr"><h3><a href="secrets.html">Secret codes</a></h3>
+<p>Two computers can agree on a secret while everyone listens, because raising a number to a power on a huge clock is fast but working out the power afterwards is practically impossible. Each side combines its own private number with the other's public one, and both arrive at the same secret, which never travelled over the network.</p></div>
+
+<div class="tldr"><h3><a href="routes.html">Same code, different question</a></h3>
+<p>Many questions about routes need just two operations: one to chain steps and one to choose between options. If they follow the usual rules of + and ×, the same short matrix code answers shortest route, reachability and number of routes, depending only on which pair you plug in.</p></div>
+
+<div class="tldr2" style="margin-top:2.5rem"><b>Bonus: Galois theory, in two sentences</b><p>The roots of a polynomial can be shuffled in certain ways without breaking any equation they satisfy, and those allowed shuffles form a group. Everything about the roots, including whether a formula using only +, −, ×, ÷ and square, cube or higher roots can find them, can be read off from that group: that is why such formulas exist for degree 4 and cannot exist for degree 5.</p></div>
+
+<h2>Want more?</h2>
+<ul>
+<li><a href="../programmers/index.html">Version 2</a> of this site goes deeper for working programmers: CRDTs, finite fields, categories.</li>
+<li><a href="../textbook/index.html">Version 1</a> covers the full subject in textbook order.</li>
+<li>Nathan Carter, <em>Visual Group Theory</em>: groups explained with pictures, plus the free <a href="https://nathancarter.github.io/group-explorer/">Group Explorer</a> app.</li>
+<li>Alexander Stepanov and Daniel Rose, <em>From Mathematics to Generic Programming</em>: how these rules shape real library code.</li>
+</ul>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+</body>
+</html>

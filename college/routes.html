@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same code, different question · Algebra for CS students</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">One more</p>
+<h1>Same code, different question</h1>
+
+<div class="story"><b>Picture this</b>A maps app answers several questions about the same road network. What's the shortest route? Can I get there at all? How many different routes are there? You might expect three separate algorithms. It turns out one short function answers all of them, if you change what "add" and "multiply" mean.</div>
+
+<h2>Try it</h2>
+<div data-widget="semiring"></div>
+
+<h2>What's going on</h2>
+<p>Every route question needs two operations:</p>
+<ul>
+<li>a way to <strong>chain</strong> two legs of a trip into one route;</li>
+<li>a way to <strong>choose</strong> between two alternative routes.</li>
+</ul>
+<table>
+<tr><th>Question</th><th>Chain two legs</th><th>Choose between routes</th></tr>
+<tr><td>Shortest route?</td><td>add the distances</td><td>take the smaller (min)</td></tr>
+<tr><td>Can I get there?</td><td>both legs must exist (AND)</td><td>either route works (OR)</td></tr>
+<tr><td>How many routes?</td><td>multiply the counts</td><td>add the counts</td></tr>
+<tr><td>Best bandwidth?</td><td>the narrowest leg (min)</td><td>take the wider (max)</td></tr>
+</table>
+<p>The algorithm is matrix multiplication, the same loops you'd write for ordinary numbers, with "chain" in place of × and "choose" in place of +. It gives correct answers as long as the two operations follow the same rules that ordinary + and × do, most importantly that chain spreads over choose: a × (b + c) = a × b + a × c.</p>
+
+<div class="rule"><b>The rule</b>
+<p>A pair of operations ("choose", "chain") that follows the usual rules of + and ×, except that you may not be able to subtract, is called a <strong>semiring</strong>.</p>
+<p>Write the algorithm once using "choose" and "chain", and every semiring gives you a different, correct algorithm for free.</p>
+</div>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li>Shortest paths (Floyd–Warshall, which you'll likely see in an algorithms course).</li>
+<li>"Who can reach whom" in social networks, package dependencies and permissions.</li>
+<li>Speech recognition and autocomplete, which find the most likely sequence by choosing with max and chaining by multiplying probabilities.</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>Many questions about routes need just two operations: one to chain steps and one to choose between options. If they follow the usual rules of + and ×, the same short matrix code answers shortest route, reachability and number of routes, depending only on which pair you plug in.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock math · Math rules for computers (middle school)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Fun with numbers</p>
+<h1>Clock math</h1>
+<div class="story"><b>Think about it</b>It's 10 o'clock. What time is it 5 hours later? Not 15 o'clock but 3 o'clock! On a clock, numbers go around in a circle and start again. Days of the week do the same: 7 days after Monday is Monday again.</div>
+<p>Math that wraps around like this is called <strong>clock math</strong> (grown-ups call it <em>modular arithmetic</em>). Computers use it all the time. When a game character walks off the right edge of the screen and appears on the left, that's clock math.</p>
+<h2>What day will it be?</h2>
+<div data-widget="weekday"></div>
+<h2>The jumping game</h2>
+<p>Stand on 0 on a clock with 12 spots. Jump forward the same number every time. Do you land on every spot before getting back to 0?</p>
+<div data-widget="generators"></div>
+<p>Jumps of 1, 5, 7 or 11 visit all 12 spots. Jumps of 2, 3, 4 or 6 get stuck on only some of them. The secret: a jump works when it shares no factor with 12. (5 and 12 share nothing; 4 and 12 are both divisible by 4.)</p>
+<div class="tldr2"><b>In two sentences</b><p>Clock math wraps around, so 10 o'clock plus 5 hours is 3 o'clock, and 7 days after Monday is Monday. Computers use it for things that repeat, like days of the week, looping music and game screens that wrap around.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+<script src="assets/more.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pressing twice · Algebra, decoded (high school)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Big idea 3</p>
+<h1>Pressing twice</h1>
+<div class="story"><b>Picture this</b>You're buying concert tickets and the page freezes. You hit Pay again. Did you just buy four tickets instead of two? Whether that happens depends on one decision a programmer made.</div>
+<div data-widget="doubleclick" data-plain="1"></div>
+<h2>Instructions vs facts</h2>
+<p>Server A treats every click as a new instruction: "charge $20". Server B records a fact: "order 1042 is paid". Recording a true fact twice changes nothing.</p>
+<div class="rule"><b>The rule</b><p>An action is <strong>idempotent</strong> if doing it twice has the same effect as doing it once.</p></div>
+<table>
+<tr><th>Twice = once ✓</th><th>Twice ≠ once ✗</th></tr>
+<tr><td>pressing the elevator button</td><td>flipping a light switch</td></tr>
+<tr><td>"set volume to 50%"</td><td>"turn volume up 10%"</td></tr>
+<tr><td>"add Maya to the group chat"</td><td>"send Maya a message"</td></tr>
+<tr><td>liking a post (it stays liked)</td><td>adding $20 to a cart total</td></tr>
+</table>
+<p>Programmers can't stop people from double-clicking, and phones lose signal and try again all the time. So well-built apps give every action an ID number, and the server ignores any action whose ID it has already seen.</p>
+<div class="tldr2"><b>In two sentences</b><p>An idempotent action has the same effect whether you do it once or ten times, like pressing an elevator button. Good apps make every important action work that way, so a slow connection or an extra click can't charge you twice.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+<script src="assets/more.js"></script>
+</body>
+</html>

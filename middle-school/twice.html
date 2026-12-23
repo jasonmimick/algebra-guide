@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What if you do it twice? · Math rules for computers (middle school)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Question 3</p>
+<h1>What if you do it twice?</h1>
+<div class="story"><b>Think about it</b>Press the elevator button. Press it again. Again! The elevator doesn't come three times. But flip a light switch twice and the light is back off. Some actions don't change anything the second time, and some do.</div>
+<table>
+<tr><th>Twice is the same as once</th><th>Twice is different</th></tr>
+<tr><td>pressing the elevator button</td><td>flipping a light switch</td></tr>
+<tr><td>"set the volume to 5"</td><td>"turn the volume up by 1"</td></tr>
+<tr><td>closing a door that's closed</td><td>eating a cookie (now there are 2 fewer!)</td></tr>
+</table>
+<p>Actions where twice is the same as once are called <strong>idempotent</strong> (say it: "eye-dem-POH-tent").</p>
+<h2>Why apps care</h2>
+<p>When an app is slow, people click again. If the "Pay" button isn't idempotent, they pay twice! Click Pay several times and watch the two servers:</p>
+<div data-widget="doubleclick" data-plain="1"></div>
+<p>Server B remembers the order number, so extra clicks don't do anything. Good apps work like Server B.</p>
+<div class="tldr2"><b>In two sentences</b><p>Some actions don't change anything when you do them a second time, like pressing an elevator button, and those are called idempotent. Apps make important buttons like "Pay" work that way, so clicking twice doesn't charge you twice.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+<script src="assets/more.js"></script>
+</body>
+</html>

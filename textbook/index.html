@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abstract Algebra · An interactive companion</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Overview</p>
+<h1>Abstract algebra, interactively</h1>
+<p class="lede">A companion to Dummit &amp; Foote's <em>Abstract Algebra</em>. It follows the book's order, from groups through rings, modules and fields to Galois theory. Each page gives short explanations, then working examples you can change, and ends with how the ideas are used in software.</p>
+
+<h2>What abstract algebra studies</h2>
+<p>Algebra in school is about numbers. Abstract algebra asks a different question: <strong>what rules does a way of combining things obey, and what follows from those rules alone?</strong> Many very different systems turn out to obey the same rules:</p>
+<ul>
+<li>adding integers;</li>
+<li>rotating a photo;</li>
+<li>shuffling a list;</li>
+<li>transposing a chord;</li>
+<li>multiplying matrices;</li>
+<li>points on an elliptic curve used for encryption.</li>
+</ul>
+<p>Prove a theorem once from the rules, and it holds for every system that obeys them.</p>
+<p>The subject is organised by <strong>how many rules a structure satisfies</strong>. Fewer rules means more examples but weaker theorems. More rules means fewer examples but stronger theorems.</p>
+
+<pre><code>                  Category theory  (objects + arrows that compose)
+                 /                                         \
+     one object, arrows compose                  many objects
+                |                                           |
+   Magma → Semigroup → Monoid → Group → Abelian group   Groupoid, Preorder
+                                   |           |
+                       group actions,     modules over a ring,
+                       Sylow, Galois      vector spaces over a field
+                                               |
+   Semiring → Ring → Commutative ring → Integral domain → Field
+                                     UFD ⊃ PID ⊃ Euclidean domain
+</code></pre>
+
+<h2>The parts</h2>
+<div class="grid-cards">
+<a class="card" href="00-monoid-vs-group.html"><b>Start here</b><span>Monoid vs group, and the ladder of one-operation structures. No background needed.</span></a>
+<a class="card" href="10-groups.html"><b>Part I · Groups</b><span>D&amp;F ch. 1–6. Examples, subgroups, quotients, actions, Sylow, classification.</span></a>
+<a class="card" href="20-rings.html"><b>Part II · Rings</b><span>D&amp;F ch. 7–9. Ideals, quotient rings, Euclidean domains, PIDs, UFDs, polynomials.</span></a>
+<a class="card" href="30-modules.html"><b>Part III · Modules</b><span>D&amp;F ch. 10–12. Vector spaces generalised, and the one theorem that gives both abelian group classification and Jordan form.</span></a>
+<a class="card" href="40-fields.html"><b>Part IV · Fields</b><span>D&amp;F ch. 13–14. Extensions, finite fields, ruler-and-compass impossibilities, Galois theory, the quintic.</span></a>
+<a class="card" href="50-beyond.html"><b>Further</b><span>D&amp;F ch. 15–19 and Appendix II. Commutative algebra, homological algebra, representations, categories.</span></a>
+<a class="card" href="70-applications.html"><b>Applications</b><span>Data sync, retries, data-format conversion, cryptography, error correction, photo deduplication, music.</span></a>
+<a class="card" href="90-two-sentences.html"><b>The end: two sentences each</b><span>Every part of the subject explained in two plain sentences, ending with Galois theory.</span></a>
+<a class="card" href="80-reading.html"><b>Reading list</b><span>Books and free resources, by level, plus a glossary.</span></a>
+</div>
+
+<h2>How to use this with Dummit &amp; Foote</h2>
+<ul>
+<li>Each page starts with the D&amp;F chapters it covers, and the sidebar shows them too. Read the page first for the idea and the pictures, then read the chapter for the proofs and exercises.</li>
+<li>The widgets compute everything from scratch in your browser: subgroup lattices, cosets, quotient tables, conjugacy classes, Sylow counts, finite-field tables. Try a widget whenever a definition feels abstract.</li>
+<li>This site has its own explanations and examples. It does not reproduce text or exercises from the book.</li>
+</ul>
+
+<div class="callout warn">
+<p><strong>Notation differences worth knowing before you start:</strong></p>
+<ul>
+<li>D&amp;F write the symmetries of a regular n-gon as <strong>D<sub>2n</sub></strong> (by the number of elements). So the square's group is D<sub>8</sub> in the book; here it is called <strong>D4</strong>, the other common convention.</li>
+<li>D&amp;F compose permutations right to left, like functions: στ means "do τ first". The widgets here read <strong>a·b as "do a, then b"</strong>, because that matches how you click buttons. The theorems don't depend on this; individual table entries can come out swapped.</li>
+<li>Z<sub>n</sub> here is the book's ℤ/nℤ.</li>
+</ul>
+</div>
+</main>
+<footer>An interactive companion to abstract algebra. Content and widgets are original; book references are to Dummit &amp; Foote, <em>Abstract Algebra</em>, 3rd edition (Wiley, 2004).</footer>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+</body>
+</html>

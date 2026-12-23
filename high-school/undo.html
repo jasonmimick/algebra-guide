@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undo · Algebra, decoded (high school)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Big idea 2</p>
+<h1>Undo</h1>
+<div class="story"><b>Picture this</b>You rotate and flip a photo in an editing app, then change your mind. Undo puts it back perfectly. But if you'd turned it black and white and saved it, there'd be no way to get the colours back. Why can some steps be undone and others can't?</div>
+<div data-widget="square"></div>
+<h2>Losing information</h2>
+<p>Turning and flipping just move the picture around; nothing is lost, so there's always a move that puts it back. Black and white throws the colours away: lots of different colour photos turn into the same grey one, so there's no way to know which one you started with.</p>
+<div class="rule"><b>The rule</b><p>A step has an <strong>inverse</strong> if some other step cancels it out. A collection of steps where every step has an inverse (and steps can be combined) is called a <strong>group</strong>.</p></div>
+<table>
+<tr><th>Can undo</th><th>Can't undo</th></tr>
+<tr><td>add 5 (subtract 5)</td><td>round to the nearest 10</td></tr>
+<tr><td>rotate 90° (rotate back)</td><td>black and white filter</td></tr>
+<tr><td>shuffle a playlist (un-shuffle)</td><td>sort it alphabetically (the old order is gone)</td></tr>
+</table>
+<p>One more thing: to undo several steps, undo them in <strong>reverse order</strong>. To undo "put on socks, then shoes", you take off the shoes first.</p>
+<div class="tldr2"><b>In two sentences</b><p>A step can be undone when it doesn't throw away information, like rotating a photo, and can't be when it does, like a black and white filter. Steps that can all be undone form what mathematicians call a group, and they're why Ctrl+Z works.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+<script src="assets/more.js"></script>
+</body>
+</html>

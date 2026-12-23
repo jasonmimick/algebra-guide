@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doing it twice · Algebra for CS students</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Rule 3 of 4</p>
+<h1>Doing it twice</h1>
+
+<div class="story"><b>Picture this</b>You're buying concert tickets. You click Pay and the page just spins. Did it work? You click again. Later you check your bank account and see two charges. Whose fault is that: yours, or the programmer's?</div>
+
+<h2>Try it</h2>
+<div data-widget="doubleclick"></div>
+
+<h2>What's going on</h2>
+<p>Server A treats every click as a new instruction: "add a $20 charge". Server B treats a click as a statement: "order 1042 is paid". Saying something true a second time doesn't change anything. That's the difference between an operation that is safe to repeat and one that isn't.</p>
+<p>The programmer can't stop people from clicking twice, and can't stop networks from sending messages twice. Phones lose signal, servers time out, and the standard fix is to try again. So the programmer has to make repeating harmless.</p>
+
+<div class="rule"><b>The rule</b>
+<p>An operation f is <strong>idempotent</strong> if doing it twice is the same as doing it once: f(f(x)) = f(x).</p>
+</div>
+
+<table>
+<tr><th>Safe to repeat ✓</th><th>Not safe to repeat ✗</th></tr>
+<tr><td>"set the light to on"</td><td>"flip the light switch"</td></tr>
+<tr><td>pressing the elevator button</td><td>"add $20"</td></tr>
+<tr><td><code>status = "paid"</code></td><td><code>balance = balance + 20</code></td></tr>
+<tr><td>"add Sam to the group chat"</td><td>"send Sam a welcome message"</td></tr>
+<tr><td>sort a list, make text lowercase</td><td>append to a list</td></tr>
+</table>
+
+<h2>How to make database writes safe</h2>
+<p>Give every action a unique ID (the order number, a payment ID) and let the database refuse a second copy:</p>
+<pre><code>INSERT INTO charges (order_id, amount) VALUES (1042, 20)
+ON CONFLICT (order_id) DO NOTHING;     -- a repeat does nothing</code></pre>
+<p>Two more habits: store the new value instead of the change ("quantity = 3", not "quantity + 1"), and check a version number so an old message can't overwrite a newer one. Payment companies like Stripe ask your app to send an <strong>idempotency key</strong> with every payment request for this reason.</p>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li>Any app that saves to a database over a network: every save should survive a retry.</li>
+<li>Web APIs: GET, PUT and DELETE requests are supposed to be safe to repeat; POST isn't.</li>
+<li>Deployment tools (Terraform, Kubernetes) that "make the system look like this", so running them twice does nothing extra.</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>An operation is idempotent if doing it twice has the same effect as doing it once, like pressing an elevator button. Since networks and impatient users repeat things all the time, every database write should be written that way, usually by giving each action a unique ID.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undo · Algebra for CS students</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Rule 2 of 4</p>
+<h1>Undo</h1>
+
+<div class="story"><b>Picture this</b>You're editing a photo: rotate, flip, rotate again. Then you change your mind. Ctrl+Z works perfectly for these. But if you'd used "make it black and white", there'd be no way to get the colours back from the picture alone. What makes some steps undoable and others not?</div>
+
+<h2>Try it</h2>
+<div data-widget="square"></div>
+
+<h2>What's going on</h2>
+<p>Rotations and flips lose no information: the picture has just moved, so there's always a move that puts it back. "Black and white" throws information away. Many different colour pictures turn into the same grey picture, so you can't tell which one you started from.</p>
+
+<div class="rule"><b>The rule</b>
+<p>A step a has an <strong>inverse</strong> a⁻¹ if doing a then a⁻¹ is the same as doing nothing.</p>
+<p>A set of steps that can be combined, has a "do nothing" step, and where <em>every</em> step has an inverse, is called a <strong>group</strong>.</p>
+</div>
+
+<table>
+<tr><th>Undoable (has an inverse)</th><th>Not undoable</th></tr>
+<tr><td>+5 (undo: −5)</td><td>max with 10 (was it 3 or 7 before?)</td></tr>
+<tr><td>rotate 90° (undo: rotate 270°)</td><td>make black and white</td></tr>
+<tr><td>shuffle a list (undo: un-shuffle)</td><td>sort a list (what was the old order?)</td></tr>
+<tr><td>XOR with a key (undo: XOR with the same key)</td><td>make lowercase</td></tr>
+</table>
+
+<h2>Two handy facts</h2>
+<ul>
+<li><strong>Undo in reverse order.</strong> To undo "rotate, then flip", undo the flip first, then the rotation. An undo stack in an editor works exactly like this.</li>
+<li><strong>Undo lets you subtract.</strong> If you store running totals 4, 5, 12, 15, …, the sum of items 3 to 4 is 15 − 5 = 10, with no re-adding. That works because + can be undone by −. It doesn't work for max: you can't "un-max".</li>
+</ul>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li>Undo/redo in editors, and database rollbacks.</li>
+<li>Prefix sums, a standard trick in algorithm interviews and competitive programming.</li>
+<li>XOR in encryption and RAID storage: XOR is its own undo.</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>A step is undoable when it loses no information, like rotating a photo, and not undoable when it throws information away, like turning it black and white. A group is a set of steps where every step can be undone, which is what makes Ctrl+Z, rollbacks and "subtract to get a range" possible.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+</body>
+</html>

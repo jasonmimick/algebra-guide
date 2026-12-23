@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret codes · Algebra, decoded (high school)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Using the ideas</p>
+<h1>Secret codes: from Caesar to https</h1>
+<div class="story"><b>Picture this</b>Julius Caesar sent secret messages by shifting every letter 3 places: A becomes D, B becomes E. Your phone does something far stronger thousands of times a day. Here's how codes went from easy to break to practically impossible to break, using clock math.</div>
+<h2>Caesar's code: clock math with 26 letters</h2>
+<div data-widget="caesar"></div>
+<p>Shifting is <a href="clock.html">clock math</a> with 26 positions. Decoding is the <a href="undo.html">undo</a> step: shift by 26 minus the key. The problem is that there are only 25 possible keys, so anyone can try them all in a minute.</p>
+<h2>Today's version: agreeing on a key in public</h2>
+<p>Your phone and a website need a shared secret key, but everyone on the Wi-Fi can see what they send. The solution uses powers on a clock:</p>
+<div data-widget="dh"></div>
+<div class="rule"><b>The rule</b><p>Modern codes use steps that are <strong>easy to do and practically impossible to undo</strong>: raising a number to a power on a huge clock is fast, but working out the power from the answer would take longer than the age of the universe.</p></div>
+<div class="tldr2"><b>In two sentences</b><p>Caesar's code shifts letters around a 26-letter clock, which is easy to crack because there are only 25 keys to try. Modern codes use clocks with numbers hundreds of digits long, where raising to a power is fast but undoing it is practically impossible, so two devices can agree on a secret in public.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+<script src="assets/more.js"></script>
+</body>
+</html>

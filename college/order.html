@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order doesn't matter · Algebra for CS students</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Rule 4 of 4</p>
+<h1>Order doesn't matter</h1>
+
+<div class="story"><b>Picture this</b>You and a friend are on a train with no signal, both liking the same post. When you get signal back, your phones sync with the server. The server gets your updates in some order, maybe twice. Everyone should still see the right number of likes. How should the phones combine what they know?</div>
+
+<h2>Try it</h2>
+<div data-widget="twophones"></div>
+
+<h2>What's going on</h2>
+<p>Rule 1 ("add the other phone's number") gets the right answer the first time and the wrong answer if the sync happens again. Rule 2 stores a little more, a count for each phone, and combines by taking the bigger count for each phone. That combine step obeys three rules at once:</p>
+<ul>
+<li><strong>Order doesn't matter</strong>: combining A with B = combining B with A.</li>
+<li><strong>Brackets don't matter</strong>: it's associative (<a href="split.html">rule 1</a>).</li>
+<li><strong>Repeats don't matter</strong>: it's idempotent (<a href="twice.html">rule 3</a>).</li>
+</ul>
+
+<div class="rule"><b>The rule</b>
+<p>An operation is <strong>commutative</strong> if a · b = b · a.</p>
+<p>If the way devices combine data is commutative, associative and idempotent, every device ends up with the same data, whatever order the updates arrive in and however many times.</p>
+</div>
+
+<table>
+<tr><th>Commutative ✓</th><th>Not commutative ✗</th></tr>
+<tr><td>+, ×, max, set union</td><td>−, ÷, joining strings ("ab" ≠ "ba")</td></tr>
+<tr><td>"add to a set of people who liked"</td><td>"rotate, then flip" vs "flip, then rotate" (try it on the <a href="undo.html">undo page</a>)</td></tr>
+</table>
+
+<p class="aka">You'll hear: a combine step with all three properties is a <strong>semilattice</strong>. Data structures built on one are called <strong>CRDTs</strong>; libraries such as Automerge and Yjs use them to build offline-first collaborative apps.</p>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li>Apps that work offline and sync later (notes, to-do lists, shared docs).</li>
+<li>Distributed databases that copy data to servers on different continents.</li>
+<li>Counting things in parallel: each thread keeps its own count, combined at the end.</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>An operation is commutative if order doesn't matter, like adding numbers. When phones or servers sync, a combine step that ignores order, brackets and repeats makes every device end up with the same data, with no central referee.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+</body>
+</html>

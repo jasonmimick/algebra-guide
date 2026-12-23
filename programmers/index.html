@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cliff notes on algebra for programmers · Algebra × CS</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<div class="hero">
+<p class="chapter-label">Algebra × computer science</p>
+<h1>Cliff notes on algebra for programmers</h1>
+<p class="lede">Abstract algebra asks one question: <strong>what rules does a way of combining things obey, and what does that let you do?</strong> These notes start from programming problems you already have, such as retries, sync, undo, caching, crypto and graph search, and show the algebra that settles each one. Every page has examples you can run.</p>
+</div>
+
+<h2>The whole idea in one table</h2>
+<p>If your operation has this property…</p>
+<table class="big-table">
+<tr><th>Property</th><th>The rule</th><th>…then you can</th><th>Where it shows up</th></tr>
+<tr><td>Associative</td><td>(a·b)·c = a·(b·c)</td><td>batch, parallelise, split work across machines</td><td>reduce, map-reduce, GROUP BY, streaming windows</td></tr>
+<tr><td>Identity</td><td>e·a = a</td><td>start from an empty value safely</td><td>initial state, empty batches, default config</td></tr>
+<tr><td>Inverse</td><td>a·a⁻¹ = e</td><td>undo, roll back, diff, subtract a range</td><td>editors, ledgers, migrations, prefix sums</td></tr>
+<tr><td>Commutative</td><td>a·b = b·a</td><td>apply updates in any order</td><td>sync between devices, distributed counters</td></tr>
+<tr><td>Idempotent</td><td>a·a = a, f(f(x)) = f(x)</td><td>retry without fear, ignore duplicates</td><td>databases, webhooks, queues, PUT, infrastructure as code</td></tr>
+<tr><td>Distributive</td><td>a⊗(b⊕c) = a⊗b ⊕ a⊗c</td><td>reuse one algorithm for many problems</td><td>shortest paths, reachability, parsing, Viterbi</td></tr>
+</table>
+<p>Name the properties, and you know which tricks are safe to use.</p>
+
+<h2>The notes</h2>
+<div class="grid-cards">
+<a class="card" href="monoids.html"><b>Monoid vs group</b><span>Why reduce works, and why you can subtract a sum but not a max.</span></a>
+<a class="card" href="idempotence.html"><b>Idempotence</b><span>Retries, webhooks, upserts, PUT vs POST. The property every database handler needs.</span></a>
+<a class="card" href="ladder.html"><b>The property ladder</b><span>Magma → semigroup → monoid → group, and a tester for your own operations.</span></a>
+<a class="card" href="sync.html"><b>Sync without coordination</b><span>Semilattices and CRDTs: how offline devices merge and always agree.</span></a>
+<a class="card" href="groups.html"><b>Groups</b><span>Undo and symmetry. Cayley tables, shuffles, the 8 symmetries of a square.</span></a>
+<a class="card" href="quotients.html"><b>Quotients</b><span>Mod, hashing, and "treat these as the same": equivalence classes done properly.</span></a>
+<a class="card" href="invariants.html"><b>Actions and invariants</b><span>Canonical forms, rotation-proof dedup, counting things up to symmetry.</span></a>
+<a class="card" href="modular.html"><b>Modular arithmetic</b><span>The algebra under RSA, Diffie–Hellman and hash rings.</span></a>
+<a class="card" href="semirings.html"><b>Semirings</b><span>One matrix algorithm solves shortest paths, bandwidth, reachability and route counting.</span></a>
+<a class="card" href="finite-fields.html"><b>Finite fields</b><span>Arithmetic on bytes: AES, QR codes, RAID-6, CRC.</span></a>
+<a class="card" href="galois.html"><b>Galois theory</b><span>Why there's no formula for degree 5, in one page.</span></a>
+<a class="card" href="categories.html"><b>Categories</b><span>Composition as the main idea. Functors are map() done right.</span></a>
+<a class="card" href="cheatsheet.html"><b>Cheat sheet</b><span>Everything in two sentences each, plus what to read next.</span></a>
+</div>
+
+<p class="small">Version 2. The earlier textbook-style edition is kept at <a href="../textbook/index.html">/textbook/</a>; <a href="../index.html">all editions</a>.</p>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+</body>
+</html>

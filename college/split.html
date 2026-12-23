@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splitting the work · Algebra for CS students</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Rule 1 of 4</p>
+<h1>Splitting the work</h1>
+
+<div class="story"><b>Picture this</b>Your school's election has 8 ballot boxes. You could count them all yourself, or give a few boxes to each of 3 friends and add up their totals. Same answer, a third of the time. Now suppose you wanted the <em>average</em> per box instead of the total. Can your friends still help?</div>
+
+<h2>Try it</h2>
+<div data-widget="split"></div>
+
+<h2>What's going on</h2>
+<p>Splitting the work means putting brackets in different places. You alone compute 7 + 3 + 9 + 4 + 6 + 2 + 8 + 5. Your friends compute (7 + 3 + 9) + (4 + 6 + 2) + (8 + 5). For addition, the brackets don't change the answer. For subtraction they do: (7 − 3) − 9 is not 7 − (3 − 9).</p>
+
+<div class="rule"><b>The rule</b>
+<p>An operation is <strong>associative</strong> if (a · b) · c = a · (b · c) for all a, b, c.</p>
+<p>If it is, you can split a list into pieces any way you like, combine each piece separately (on different computers, even), and combine the results.</p>
+</div>
+
+<table>
+<tr><th>Associative ✓</th><th>Not associative ✗</th></tr>
+<tr><td>+, ×, max, min, joining strings, merging lists</td><td>−, ÷, average, "exponent" (2^(3^2) ≠ (2^3)^2)</td></tr>
+</table>
+<p>The average problem has a standard fix: carry more information. Each friend reports two numbers, (total, count). Adding pairs <em>is</em> associative. Divide once at the very end.</p>
+
+<p class="aka">You'll hear: an associative operation with a "do nothing" value (0 for +, "" for strings) is called a <strong>monoid</strong>.</p>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li><code>reduce</code> / <code>fold</code> in Python, JavaScript and every functional language.</li>
+<li>Map-reduce and Spark, which split huge datasets across thousands of computers.</li>
+<li>Databases computing SUM, COUNT and MAX in parallel, and AVG as (sum, count).</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>If where you put the brackets doesn't change the answer, you can split a big calculation into pieces, hand them out, and combine the results. Addition and max work this way; subtraction and averages don't, unless you carry extra information like (total, count).</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+</body>
+</html>
