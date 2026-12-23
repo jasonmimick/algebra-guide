@@ -59,8 +59,7 @@ function buildNav() {
   const here = location.pathname.split("/").pop() || "index.html";
   const main = document.querySelector("main");
   const aside = el("nav", { class: "sidebar" },
-    el("a", { class: "brand", href: "index.html" }, "Abstract Algebra"),
-    el("div", { class: "tag" }, "An interactive companion, following Dummit & Foote"));
+    el("a", { class: "brand", href: "index.html" }, "Abstract Algebra"));
   PARTS.forEach(([title, items]) => {
     aside.append(el("div", { class: "part" }, title));
     items.forEach(([href, label, df]) => {
