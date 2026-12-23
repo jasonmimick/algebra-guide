@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monoid vs group · Abstract Algebra</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Start here</p>
+<h1>Monoid vs group</h1>
+<div class="dfref">Dummit &amp; Foote: Chapter 0 (preliminaries), start of Chapter 1</div>
+<p class="lede">Both are a set of things plus a way to combine them. The one difference is whether everything can be undone. That difference decides what you can compute.</p>
+
+<h2>The definitions</h2>
+<p>Start with a set S and an operation · that takes two elements and gives back one. Consider four possible rules:</p>
+<table>
+<tr><th>Rule</th><th>Meaning</th><th>Monoid</th><th>Group</th></tr>
+<tr><td><strong>Closure</strong></td><td>a·b is again in S</td><td class="yes">required</td><td class="yes">required</td></tr>
+<tr><td><strong>Associativity</strong></td><td>(a·b)·c = a·(b·c): grouping doesn't matter</td><td class="yes">required</td><td class="yes">required</td></tr>
+<tr><td><strong>Identity</strong></td><td>there is an e with e·a = a·e = a: a "do nothing" element</td><td class="yes">required</td><td class="yes">required</td></tr>
+<tr><td><strong>Inverses</strong></td><td>every a has some a⁻¹ with a·a⁻¹ = a⁻¹·a = e: an undo</td><td class="no">not required</td><td class="yes">required</td></tr>
+</table>
+
+<div class="flex2">
+<div style="flex:1;min-width:260px">
+<h3>Monoids (no undo)</h3>
+<ul>
+<li>Strings under concatenation, with identity <code>""</code>. You cannot un-append.</li>
+<li><code>max</code> on numbers, with identity −∞. Once max(3, 7) = 7, the 3 is lost.</li>
+<li>Natural numbers 0, 1, 2, … under +. There is no −5 to undo +5.</li>
+<li>Functions from a set to itself, under composition. A function that merges two inputs cannot be reversed.</li>
+<li>Middleware or policy pipelines, and append-only logs.</li>
+</ul>
+</div>
+<div style="flex:1;min-width:260px">
+<h3>Groups (everything has an undo)</h3>
+<ul>
+<li>All integers under +. The inverse of 5 is −5.</li>
+<li>Rotations of a photo. The inverse of 90° is 270°.</li>
+<li>Shuffles (permutations) of a list. Each has an un-shuffle.</li>
+<li>Nonzero real numbers under ×. The inverse of 4 is ¼.</li>
+<li>XOR on bit strings. Every element is its own inverse.</li>
+</ul>
+</div>
+</div>
+
+<h2>What the difference means in practice</h2>
+<p><strong>Associativity plus identity (a monoid) lets you split work.</strong> You can cut a long sequence a₁·a₂·…·aₙ into chunks, combine each chunk in parallel, then combine the results. The identity is the safe value for an empty chunk. This is why map-reduce, <code>fold</code>, batching and parallel aggregation work for sums, maxima, string building and set union.</p>
+<p><strong>Inverses (a group) let you subtract.</strong> With inverses you can undo and roll back. You can compute the difference between two states, which is how diff and patch work. You can also store running totals and answer "what happened between position i and j?" as total<sub>j</sub> · (total<sub>i−1</sub>)⁻¹. A monoid can do none of these. Try it:</p>
+
+<div data-widget="prefix"></div>
+
+<h2>Test some examples yourself</h2>
+<p>The tester below checks every rule by brute force on small finite examples. It fills in the full operation table (a <strong>Cayley table</strong>) and reports which rules hold, with a counterexample for each rule that fails.</p>
+<div data-widget="tester" data-structures="max,or,xor,zadd,zmul,d4" data-start="max" data-title="Monoid or group?"></div>
+
+<div class="callout">
+<p><strong>A way to recognise a group from its table:</strong> in a group, every row and every column contains each element exactly once. Each row being a reordering means "multiply by a" can be undone. A monoid table has repeated entries in some row, which is where information is lost. Compare the max table (repeats) with the addition mod n table (no repeats).</p>
+</div>
+
+<h2>Background you need from Chapter 0</h2>
+<p>D&amp;F's Chapter 0 collects three tools used everywhere afterwards:</p>
+<div class="def"><span class="term">Equivalence relation.</span> A relation ~ that is reflexive (a ~ a), symmetric (a ~ b ⇒ b ~ a) and transitive (a ~ b, b ~ c ⇒ a ~ c). It splits a set into non-overlapping <strong>equivalence classes</strong>. Example: "same remainder mod 12" splits the integers into 12 classes. Quotient groups and quotient rings are built this way.</div>
+<div class="def"><span class="term">ℤ/nℤ (written Z<sub>n</sub> here).</span> The set of remainder classes mod n, with addition and multiplication done mod n. Under + it is always a group. Under × it is only a monoid, since 0 has no inverse. The elements with a multiplicative inverse, (ℤ/nℤ)<sup>×</sup>, are exactly those a with gcd(a, n) = 1.</div>
+<div class="def"><span class="term">Well-ordering and the division algorithm.</span> For integers a and b &gt; 0 there are unique q and r with a = qb + r and 0 ≤ r &lt; b. Repeating this gives the Euclidean algorithm for gcd, which returns in Part II.</div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field extensions and finite fields · Abstract Algebra</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Part IV · Fields</p>
+<h1>Field extensions and finite fields</h1>
+<div class="dfref">Dummit &amp; Foote: Chapter 13 (13.1–13.6)</div>
+<p class="lede">Start with a field and add a root of a polynomial that has none. The result is a bigger field that is also a vector space over the original one. Its dimension settles old questions, including why some ruler-and-compass constructions are impossible.</p>
+
+<h2>Characteristic and prime fields</h2>
+<p>The <strong>characteristic</strong> of a field is the smallest n with 1 + 1 + … + 1 (n times) = 0, or 0 if no such n exists. It is always 0 or a prime p. The smallest field inside F is its <strong>prime field</strong>: ℚ in characteristic 0, and Z<sub>p</sub> (also written F<sub>p</sub>) in characteristic p.</p>
+
+<h2>Extensions and their degree</h2>
+<div class="def"><span class="term">Extension.</span> If F ⊆ K are fields, K is an extension of F, written K/F. K is a vector space over F. Its dimension is the <strong>degree</strong> [K : F]. For example, [ℂ : ℝ] = 2 with basis {1, i}, and [ℚ(√2) : ℚ] = 2 with basis {1, √2}.</div>
+<div class="thm"><span class="term">Simple extensions.</span> If α is a root of an irreducible polynomial p(x) ∈ F[x] of degree n, then F(α) ≅ F[x]/(p(x)), and [F(α) : F] = n with basis 1, α, …, α<sup>n−1</sup>. The monic irreducible polynomial with α as a root is the <strong>minimal polynomial</strong> of α.</div>
+<p>α is <strong>algebraic</strong> over F if it is a root of some nonzero polynomial in F[x], and <strong>transcendental</strong> otherwise. √2, ∛2 and i are algebraic over ℚ; π and e are transcendental (Lindemann, Hermite).</p>
+<div class="thm"><span class="term">Tower law.</span> If F ⊆ K ⊆ L, then [L : F] = [L : K]·[K : F].</div>
+
+<h2>Three classical impossibilities</h2>
+<p>A length that can be built with ruler and compass starting from length 1 lies at the top of a tower of field extensions, each of degree 2. So its degree over ℚ is a power of 2. That one fact rules out three problems that stood for two thousand years:</p>
+<table>
+<tr><th>Problem</th><th>What you would need</th><th>Why it can't be done</th></tr>
+<tr><td>Doubling the cube</td><td>∛2</td><td>[ℚ(∛2) : ℚ] = 3, not a power of 2</td></tr>
+<tr><td>Trisecting a 60° angle</td><td>cos 20°, a root of 8x³ − 6x − 1</td><td>That cubic is irreducible, so the degree is 3</td></tr>
+<tr><td>Squaring the circle</td><td>√π</td><td>π is transcendental, so the degree is infinite</td></tr>
+</table>
+<p>Gauss showed that a regular n-gon can be constructed exactly when φ(n) is a power of 2. That is why the 17-gon is constructible and the 7-gon is not.</p>
+
+<h2>Splitting fields and algebraic closure</h2>
+<ul>
+<li>The <strong>splitting field</strong> of f over F is the smallest extension in which f factors completely into linear factors. It is unique up to isomorphism. For x³ − 2 over ℚ it is ℚ(∛2, ω), where ω = e<sup>2πi/3</sup>, and it has degree 6.</li>
+<li>An <strong>algebraic closure</strong> F̄ contains a root of every polynomial over F. ℂ is algebraically closed (the fundamental theorem of algebra). The algebraic closure of ℚ, the set of all algebraic numbers, is countable and much smaller than ℂ.</li>
+<li><strong>Separable</strong> polynomials have no repeated roots in their splitting field. Every irreducible polynomial over ℚ or over a finite field is separable. Inseparable polynomials exist only for some infinite fields of characteristic p.</li>
+<li><strong>Cyclotomic</strong> polynomials Φ<sub>n</sub>(x) have the primitive n-th roots of unity as roots. They are irreducible over ℚ, of degree φ(n). [ℚ(ζ<sub>n</sub>) : ℚ] = φ(n).</li>
+</ul>
+
+<h2>Finite fields</h2>
+<div class="thm"><span class="term">Theorem.</span> For each prime power q = pⁿ there is exactly one field with q elements, up to isomorphism, written F<sub>q</sub> or GF(q). It is the splitting field of x<sup>q</sup> − x over F<sub>p</sub>. There are no finite fields of any other size. Its nonzero elements form a cyclic group of order q − 1.</div>
+<p>To build GF(pⁿ), take an irreducible polynomial of degree n over F<sub>p</sub> and form F<sub>p</sub>[x]/(f). This is the simple-extension theorem again, now over a finite field:</p>
+<div data-widget="gf" data-q="8"></div>
+<p>Finite fields are used widely in computing:</p>
+<ul>
+<li>AES encryption does its byte arithmetic in GF(2⁸) with modulus x⁸ + x⁴ + x³ + x + 1.</li>
+<li>Reed–Solomon codes, used in QR codes, CDs and DVDs, deep-space links and RAID-6, treat data as polynomials over GF(2⁸).</li>
+<li>Elliptic-curve cryptography works with curves over F<sub>p</sub> for very large primes p.</li>
+<li>CRC checksums are polynomial remainders over GF(2).</li>
+</ul>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+</body>
+</html>

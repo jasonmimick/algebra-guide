@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commutative algebra to representations · Abstract Algebra</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Further</p>
+<h1>Commutative algebra, homological algebra, representations</h1>
+<div class="dfref">Dummit &amp; Foote: Part V (ch. 15–16), Part VI (ch. 17–19)</div>
+<p class="lede">The last third of the book starts three larger subjects, each of which leads into a graduate field. This page outlines what each studies and why it matters, so you can decide where to go after the core chapters.</p>
+
+<h2>Commutative rings and algebraic geometry (Chapters 15–16)</h2>
+<p>The idea: <strong>a geometric shape defined by polynomial equations corresponds to an ideal</strong>, and the polynomial functions on the shape correspond to a quotient ring. Geometric questions become questions about rings.</p>
+<table>
+<tr><th>Algebra</th><th>Geometry</th></tr>
+<tr><td>Ideal I ⊆ k[x₁, …, xₙ]</td><td>Variety V(I), the common zeros of the polynomials in I</td></tr>
+<tr><td>Maximal ideal (x − a, y − b)</td><td>A single point (a, b)</td></tr>
+<tr><td>Prime ideal</td><td>An irreducible shape, one that is not a union of two smaller ones</td></tr>
+<tr><td>Quotient ring k[x, y]/I</td><td>The polynomial functions on the shape</td></tr>
+<tr><td>Localization R<sub>P</sub></td><td>What happens near one point</td></tr>
+</table>
+<ul>
+<li><strong>Hilbert's basis theorem:</strong> every ideal of k[x₁, …, xₙ] is finitely generated (the ring is Noetherian). So any system of polynomial equations, even an infinite one, is equivalent to a finite one.</li>
+<li><strong>Hilbert's Nullstellensatz:</strong> over an algebraically closed field, the maximal ideals of k[x₁, …, xₙ] correspond exactly to the points of kⁿ. More generally, the polynomials vanishing on V(I) are exactly those with some power in I.</li>
+<li><strong>Spec R</strong>, the set of prime ideals of a ring, makes any commutative ring into a geometric space. This leads to schemes and modern algebraic geometry.</li>
+<li>Applications: Gröbner-basis computation (solving polynomial systems), algebraic statistics, coding theory (algebraic-geometry codes), and isogeny-based cryptography.</li>
+</ul>
+
+<h2>Homological algebra (Chapter 17)</h2>
+<p>Homological algebra measures how far a construction is from behaving well. The basic object is the <strong>exact sequence</strong> 0 → A → B → C → 0, which says B is built from A and C. It does not say how. For example, Z<sub>4</sub> and Z<sub>2</sub> × Z<sub>2</sub> are both built from two copies of Z<sub>2</sub>, in different ways.</p>
+<ul>
+<li><strong>Hom</strong> and <strong>⊗</strong> lose exactness: they turn some short exact sequences into sequences that are no longer exact. The derived functors <strong>Ext</strong> and <strong>Tor</strong> record what is lost.</li>
+<li>Ext¹(C, A) classifies all the ways to build some B from A and C. Ext¹(Z<sub>2</sub>, Z<sub>2</sub>) = Z<sub>2</sub>: two ways, the split one Z<sub>2</sub>×Z<sub>2</sub> and Z<sub>4</sub>.</li>
+<li><strong>Group cohomology</strong> H<sup>n</sup>(G, A) applies this to groups. H² classifies group extensions, the general form of the semidirect products from Chapter 5.</li>
+<li>Applications: algebraic topology (homology counts holes), topological data analysis (persistent homology is used to find structure in data sets), and physics.</li>
+</ul>
+
+<h2>Representation theory (Chapters 18–19)</h2>
+<p>A <strong>representation</strong> of G is a homomorphism G → GL(V): each group element becomes an invertible matrix. Equivalently, it is a module over the group ring F[G]. Studying representations turns group theory into linear algebra, where computation is easier.</p>
+<ul>
+<li><strong>Maschke's theorem:</strong> over ℂ, every representation of a finite group splits as a direct sum of <strong>irreducible</strong> representations, ones with no smaller invariant subspace.</li>
+<li>A finite group has as many irreducible representations as conjugacy classes, and the squares of their dimensions add up to |G|.</li>
+<li>The <strong>character</strong> χ(g) = trace of the matrix of g is constant on conjugacy classes. Characters of irreducible representations are orthogonal. Characters alone determine a representation up to isomorphism.</li>
+</ul>
+<h3>Character table of S3</h3>
+<table>
+<tr><th>class</th><th>e (1 element)</th><th>transpositions (3)</th><th>3-cycles (2)</th></tr>
+<tr><td>trivial</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>sign</td><td>1</td><td>−1</td><td>1</td></tr>
+<tr><td>standard (2-dim)</td><td>2</td><td>0</td><td>−1</td></tr>
+</table>
+<p class="small">Check: 1² + 1² + 2² = 6 = |S3|, and there are 3 representations for 3 conjugacy classes.</p>
+<ul>
+<li><strong>The Fourier transform is representation theory of Z<sub>n</sub>.</strong> Its irreducible representations are the n characters k ↦ e<sup>2πijk/n</sup>, and the discrete Fourier transform rewrites a signal in that basis. Fast Fourier transforms, JPEG and MP3 compression and audio spectra all depend on this.</li>
+<li><strong>Burnside's p<sup>a</sup>q<sup>b</sup> theorem:</strong> every group whose order has only two prime factors is solvable. The classical proof uses characters (§19.2).</li>
+<li>Applications: molecular spectroscopy and chemistry (symmetry of molecules), quantum mechanics (particles as irreducible representations of symmetry groups), equivariant neural networks, and analysis of card shuffling (Diaconis: about seven riffle shuffles randomise a 52-card deck).</li>
+</ul>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+</body>
+</html>

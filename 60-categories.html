@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Categories and functors · Abstract Algebra</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Further</p>
+<h1>Categories and functors</h1>
+<div class="dfref">Dummit &amp; Foote: Appendix II; used throughout Chapters 10 and 17</div>
+<p class="lede">Everything so far has studied the inside of one structure. Category theory studies the maps between structures. All the structures on this site, and the ways they relate, can be described in its terms.</p>
+
+<h2>Definition</h2>
+<div class="def"><span class="term">Category.</span> A collection of <strong>objects</strong>; for each pair of objects A, B a collection of <strong>arrows</strong> (morphisms) A → B; a <strong>composition</strong> that turns f: A → B and g: B → C into an arrow A → C; and an <strong>identity arrow</strong> on every object. Composition must be associative, and composing with an identity must change nothing.</div>
+<p>Compared with a monoid, two rules are different. Arrows only compose when the end of one matches the start of the next. And nothing has to be invertible.</p>
+<div data-widget="category"></div>
+
+<h2>The earlier structures as categories</h2>
+<table>
+<tr><th>Category shape</th><th>The same thing as</th></tr>
+<tr><td>One object, any arrows</td><td>A <strong>monoid</strong>: the arrows are the elements, and composition is the operation</td></tr>
+<tr><td>One object, every arrow invertible</td><td>A <strong>group</strong></td></tr>
+<tr><td>Many objects, every arrow invertible</td><td>A <strong>groupoid</strong>, such as data formats with lossless conversions between them</td></tr>
+<tr><td>At most one arrow between any two objects</td><td>A <strong>preorder</strong>, such as divisibility, subset inclusion or a role hierarchy</td></tr>
+</table>
+
+<h2>Categories of structures</h2>
+<table>
+<tr><th>Category</th><th>Objects</th><th>Arrows</th></tr>
+<tr><td><strong>Set</strong></td><td>sets</td><td>functions</td></tr>
+<tr><td><strong>Grp</strong></td><td>groups</td><td>group homomorphisms</td></tr>
+<tr><td><strong>Ab</strong></td><td>abelian groups</td><td>homomorphisms</td></tr>
+<tr><td><strong>Ring</strong></td><td>rings with 1</td><td>ring homomorphisms</td></tr>
+<tr><td><strong>R-Mod</strong></td><td>R-modules</td><td>R-linear maps</td></tr>
+<tr><td><strong>Vect<sub>F</sub></strong></td><td>vector spaces over F</td><td>linear maps</td></tr>
+</table>
+<p>In any category, an arrow f: A → B is an <strong>isomorphism</strong> if some g: B → A has g∘f = id and f∘g = id. "Isomorphic groups", "isomorphic rings" and "isomorphic modules" are all this one definition, applied in different categories.</p>
+
+<h2>Functors</h2>
+<div class="def"><span class="term">Functor.</span> A map F from one category to another that sends objects to objects and arrows to arrows, and preserves identities and composition: F(g∘f) = F(g)∘F(f). A group homomorphism is exactly a functor between two one-object categories.</div>
+<table>
+<tr><th>Functor</th><th>What it does</th></tr>
+<tr><td>Forgetful Grp → Set</td><td>Keeps a group's underlying set and forgets the operation</td></tr>
+<tr><td>Units Ring → Grp</td><td>R ↦ R<sup>×</sup>, its group of invertible elements</td></tr>
+<tr><td>GL<sub>n</sub>: CommRing → Grp</td><td>R ↦ invertible n×n matrices over R</td></tr>
+<tr><td>Abelianisation Grp → Ab</td><td>G ↦ G/[G, G], the largest abelian quotient of G</td></tr>
+<tr><td>Hom(M, −): R-Mod → Ab</td><td>N ↦ the R-linear maps M → N. Chapter 17 studies where it fails to preserve exactness</td></tr>
+<tr><td>Free group Set → Grp</td><td>S ↦ the free group on S</td></tr>
+</table>
+
+<h2>Natural transformations</h2>
+<p>A <strong>natural transformation</strong> is a way to go from one functor to another that is compatible with every arrow. The determinant is an example. For each commutative ring R it gives a homomorphism GL<sub>n</sub>(R) → R<sup>×</sup>. It is compatible with every ring homomorphism φ: R → S: taking the determinant then applying φ gives the same result as applying φ to every entry then taking the determinant. "Natural" in mathematics usually refers to this property: a construction that involves no arbitrary choices.</p>
+
+<h2>Universal properties and adjunctions</h2>
+<p>Many constructions in the book are defined by a <strong>universal property</strong>: they are the "best possible" object with some feature.</p>
+<ul>
+<li><strong>Direct product G × H:</strong> any pair of homomorphisms K → G and K → H combines into exactly one homomorphism K → G × H.</li>
+<li><strong>Quotient G/N:</strong> any homomorphism out of G that sends N to e factors uniquely through G/N. This is the first isomorphism theorem stated as a universal property.</li>
+<li><strong>Free group on S:</strong> any function from S into a group H extends uniquely to a homomorphism from the free group to H.</li>
+<li><strong>Tensor product M ⊗ N:</strong> bilinear maps out of M × N correspond to linear maps out of M ⊗ N.</li>
+</ul>
+<p>The free-group construction and the forgetful functor form an <strong>adjunction</strong>: homomorphisms Free(S) → H correspond one-to-one with functions S → H. Free modules, polynomial rings, group rings and tensor products are all built as adjoints in this way.</p>
+
+<h2>Category theory in programming</h2>
+<ul>
+<li>Types and functions form a category, roughly. Function composition is associative and the identity function is the identity arrow.</li>
+<li>A generic container type with a <code>map</code> operation is a functor when <code>map(g∘f) = map(g)∘map(f)</code>. Examples are lists, optionals, promises and results. That equation is what makes fusing two passes into one a safe optimisation.</li>
+<li>A data pipeline is a chain of composable arrows. If every stage is a lossless conversion, the formats and conversions form a groupoid, and the round-trip property (convert, then convert back, equals identity) can be tested.</li>
+</ul>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+</body>
+</html>

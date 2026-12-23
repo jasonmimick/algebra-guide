@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applications in software · Abstract Algebra</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Use it</p>
+<h1>Applications in software</h1>
+<p class="lede">Concrete places where the structures from earlier chapters decide how software can be designed. Each section names the structure, explains what it lets you do, and links back to the chapter that covers it.</p>
+
+<h2>Sync between devices (semilattices and commutative groups)</h2>
+<p>Local-first apps let several devices edit the same data offline, then merge. The merge gives the same answer on every device, whatever order updates arrive in and however often they repeat, exactly when it is:</p>
+<ul>
+<li><strong>associative</strong>, so updates can be batched;</li>
+<li><strong>commutative</strong>, so arrival order doesn't matter;</li>
+<li><strong>idempotent</strong>, so receiving an update twice is harmless.</li>
+</ul>
+<p>Those three properties together make a <strong>semilattice</strong> (<a href="01-the-ladder.html">the ladder</a>). This is the basis of conflict-free replicated data types (CRDTs):</p>
+<table>
+<tr><th>CRDT</th><th>State and merge</th><th>Algebra</th></tr>
+<tr><td>Grow-only counter</td><td>A count per device; merge takes the max of each count; the value is the sum</td><td>Semilattice (elementwise max)</td></tr>
+<tr><td>Counter that goes up and down</td><td>Two grow-only counters, one for increments and one for decrements</td><td>Built from semilattices; the operations themselves form the abelian group ℤ</td></tr>
+<tr><td>Grow-only set</td><td>Merge by union</td><td>Semilattice</td></tr>
+<tr><td>Last-write-wins register</td><td>Keep the value with the latest timestamp</td><td>Semilattice (max by timestamp)</td></tr>
+</table>
+<p>A record type whose merge is not a semilattice needs a conflict-resolution rule, or a human to resolve conflicts. Checking which fields have a semilattice merge is a fast way to find where sync conflicts will appear.</p>
+
+<h2>Retries, webhooks and message queues (idempotence)</h2>
+<p>Most webhook senders and message queues deliver "at least once", so duplicates are normal. An operation f is <strong>idempotent</strong> if f∘f = f: applying it twice is the same as once. Examples are "set status to paid" and "add item X to the set". "Increment the balance" is not. Making each handler idempotent, through upserts, natural keys or deduplication tokens, makes retries safe without coordination.</p>
+
+<h2>Converting between data formats (groupoids and round-trip tests)</h2>
+<p>Partner formats, standard versions and internal models are objects. Converters between them are arrows (<a href="60-categories.html">categories</a>). If a pair of converters is lossless, they are inverse arrows, and that is a property you can test on random inputs:</p>
+<pre><code># property-based round-trip test (Python, hypothesis)
+from hypothesis import given
+@given(partner_records())
+def test_round_trip(rec):
+    assert from_standard(to_standard(rec)) == rec      # g ∘ f = id
+
+@given(partner_records(), partner_records())
+def test_merge_commutes_with_conversion(a, b):          # f is a homomorphism
+    assert to_standard(merge(a, b)) == merge_std(to_standard(a), to_standard(b))</code></pre>
+<p>Pairs that fail the first test are where data is lost. The second test checks that converting preserves structure: merging then converting gives the same result as converting then merging.</p>
+
+<h2>Cryptography (groups and finite fields)</h2>
+<ul>
+<li><strong>Diffie–Hellman key exchange</strong> works in any cyclic group where computing g<sup>a</sup> is easy and recovering a from g<sup>a</sup> is hard. Alice sends g<sup>a</sup>, Bob sends g<sup>b</sup>, and both compute g<sup>ab</sup>.</li>
+<li><strong>Elliptic-curve cryptography</strong> uses as its group the points on a curve y² = x³ + ax + b over F<sub>p</sub>. This gives equal security with much shorter keys than RSA, which suits smart cards and phones.</li>
+<li><strong>RSA</strong> is Euler's theorem in (Z<sub>n</sub>)<sup>×</sup> for n = pq (<a href="12-quotients.html">Lagrange</a>), with the Chinese remainder theorem used to speed up decryption (<a href="20-rings.html">rings</a>).</li>
+<li><strong>Zero-knowledge proofs</strong> such as Schnorr proofs, range proofs and BBS signatures work in elliptic-curve groups. They let a credential holder prove a claim, such as "over 18" or "holds a valid policy", without revealing the underlying data.</li>
+<li><strong>AES</strong> does its arithmetic in GF(2⁸) (<a href="40-fields.html">finite fields</a>).</li>
+</ul>
+
+<h2>Error correction (finite fields and polynomials)</h2>
+<p>Reed–Solomon codes treat a block of data as the coefficients of a polynomial over GF(2⁸) and transmit extra evaluations of it. Since a polynomial of degree k is fixed by any k + 1 of its values, missing or damaged symbols can be recovered. This is why a QR code with part of it covered still scans, and how RAID-6 survives two failed disks.</p>
+
+<h2>Finding duplicate photos (group actions and invariants)</h2>
+<p>A scanned photo may come in rotated or mirrored. The 8 symmetries of a square (D4, <a href="10-groups.html">Chapter 1</a>) act on images. The 8 versions of one image form an orbit. A fingerprint that is the same across the whole orbit, an <strong>invariant</strong>, identifies duplicates whichever way they were scanned:</p>
+<pre><code>from PIL import Image, ImageOps
+import imagehash
+
+def orbit(img):                                    # the 8 elements of D4
+    for k in range(4):
+        r = img.rotate(90 * k, expand=True)
+        yield r
+        yield ImageOps.mirror(r)
+
+def canonical_hash(path):                         # an orbit invariant
+    img = Image.open(path)
+    return min(str(imagehash.phash(v)) for v in orbit(img))</code></pre>
+<p>Two photos are duplicates up to rotation and mirroring exactly when they have the same canonical hash. Taking the minimum over the orbit is the standard way to turn any fingerprint into an invariant.</p>
+
+<h2>Music (Z<sub>12</sub> and the dihedral group)</h2>
+<p>Pitch classes are Z<sub>12</sub>. Transposition is addition. Inversion is negation. Together they generate the dihedral group of order 24, which music theorists call the T/I group. The circle of fifths exists because 7 generates Z<sub>12</sub>, since gcd(7, 12) = 1 (<a href="11-subgroups.html">cyclic groups</a>). DJ software orders tracks by distance on this circle, combined with a major/minor flag, so that consecutive tracks are in compatible keys.</p>
+<div data-widget="chord"></div>
+
+<h2>Counting configurations (Burnside's lemma)</h2>
+<p>To count designs, puzzle states or quiz outcomes "up to symmetry", average the number of configurations each symmetry leaves fixed (<a href="13-actions.html">Chapter 4</a>). This avoids over-counting results that are the same after a rotation, reflection or relabelling.</p>
+<div data-widget="burnside"></div>
+
+<h2>Parallel aggregation (monoids)</h2>
+<p>Anything associative with an identity, such as sums, counts, max, min, set union, histogram merges, HyperLogLog sketches and t-digests, can be split across machines, computed in parallel, and combined in any grouping. Analytics engines rely on this for distributed GROUP BY and window functions. If an aggregate also has inverses (sums and counts do; max does not), a sliding window can subtract what leaves it instead of recomputing (<a href="00-monoid-vs-group.html">monoid vs group</a>).</p>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+</body>
+</html>

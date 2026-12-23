@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules and vector spaces · Abstract Algebra</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Part III · Linear algebra</p>
+<h1>Modules and vector spaces</h1>
+<div class="dfref">Dummit &amp; Foote: Chapter 10 (modules), Chapter 11 (vector spaces), Chapter 12 (modules over a PID, canonical forms)</div>
+<p class="lede">A module is a vector space in which the scalars come from a ring instead of a field. This one change brings abelian groups and linear operators into the same framework, and leads to a single theorem that classifies both.</p>
+
+<h2>Definition</h2>
+<div class="def"><span class="term">R-module.</span> An abelian group (M, +) together with a scalar multiplication R × M → M satisfying the vector space rules: (r + s)m = rm + sm, r(m + n) = rm + rn, (rs)m = r(sm), and 1m = m. When R is a field, an R-module is exactly a <strong>vector space</strong>.</div>
+
+<table>
+<tr><th>Ring R</th><th>R-modules are…</th></tr>
+<tr><td>A field F</td><td>Vector spaces over F</td></tr>
+<tr><td>ℤ</td><td>Abelian groups. The scalar n acts as "add m to itself n times", so every abelian group is a ℤ-module in exactly one way.</td></tr>
+<tr><td>F[x]</td><td>A vector space V together with one chosen linear map T: V → V. The polynomial x acts as T, so p(x)·v = p(T)v.</td></tr>
+<tr><td>A group ring F[G]</td><td>Representations of G: vector spaces on which G acts by linear maps (Chapter 18)</td></tr>
+</table>
+
+<h2>What changes when scalars form a ring</h2>
+<p>Submodules, quotient modules, homomorphisms and the isomorphism theorems all work as before. What fails is the existence of a basis. A vector space always has a basis, but a module need not. Z<sub>6</sub> as a ℤ-module has no basis, since 6·x = 0 for every x: no element is linearly independent. Modules that do have a basis are called <strong>free</strong>. Such an element x, with r·x = 0 for some nonzero r, is a <strong>torsion</strong> element. Torsion is what makes module theory more interesting than linear algebra.</p>
+
+<h2>Vector spaces (Chapter 11), briefly</h2>
+<ul>
+<li>Every vector space has a basis, and all bases have the same size, the <strong>dimension</strong>. For infinite dimensions this needs Zorn's lemma.</li>
+<li>A linear map is determined by what it does to a basis. Choosing bases turns linear maps into matrices, and composition into matrix multiplication.</li>
+<li>Rank–nullity: dim V = dim ker T + dim im T. This is the first isomorphism theorem, V/ker T ≅ im T, with dimensions counted.</li>
+<li>The <strong>dual space</strong> V* consists of the linear maps V → F. The <strong>determinant</strong> is the unique alternating multilinear function of the columns that takes the value 1 on the identity matrix.</li>
+<li><strong>Tensor products</strong> V ⊗ W (D&amp;F §10.4 for modules) turn bilinear maps into linear ones. Their dimension is dim V · dim W.</li>
+</ul>
+
+<h2>The structure theorem for modules over a PID</h2>
+<div class="thm"><span class="term">Theorem (Chapter 12).</span> Let R be a PID and M a finitely generated R-module. Then
+<br>M ≅ R<sup>r</sup> ⊕ R/(a₁) ⊕ R/(a₂) ⊕ … ⊕ R/(a<sub>m</sub>), with a₁ | a₂ | … | a<sub>m</sub>.
+<br>The free rank r and the invariant factors a<sub>i</sub> (up to units) are uniquely determined.</div>
+<p>Applying this one theorem to two different PIDs gives two classical results:</p>
+<table>
+<tr><th>Take R =</th><th>The theorem becomes</th></tr>
+<tr><td>ℤ</td><td>The <strong>fundamental theorem of finitely generated abelian groups</strong>: M ≅ ℤ<sup>r</sup> × Z<sub>a₁</sub> × … × Z<sub>a<sub>m</sub></sub> (Part I, Chapter 5).</td></tr>
+<tr><td>F[x]</td><td>The <strong>rational canonical form</strong> of a linear map T. Over ℂ, or any field containing all the eigenvalues, splitting into prime powers (x − λ)<sup>k</sup> gives the <strong>Jordan canonical form</strong>. The invariant factors a<sub>i</sub> are polynomials. The last one, a<sub>m</sub>, is the minimal polynomial of T, and their product is the characteristic polynomial. This proves Cayley–Hamilton.</td></tr>
+</table>
+
+<h3>How it is computed: Smith normal form</h3>
+<p>Write the module as generators modulo relations, and put the relations in a matrix. Integer (or polynomial) row and column operations reduce the matrix to a diagonal whose entries each divide the next. Those entries are the invariant factors. For abelian groups:</p>
+<div data-widget="snf"></div>
+<p class="small">For F[x], the same procedure applied to xI − A, the matrix of a linear map with x subtracted on the diagonal, produces the invariant factors of A, and from them its rational and Jordan forms.</p>
+
+<h3>A Jordan form example</h3>
+<p>Suppose a 4×4 matrix A over ℂ has characteristic polynomial (x − 2)³(x − 5) and minimal polynomial (x − 2)²(x − 5). The largest Jordan block for eigenvalue 2 has size 2, matching the exponent in the minimal polynomial. The blocks for eigenvalue 2 must have total size 3, matching the characteristic polynomial. So the blocks are J₂(2), J₁(2) and J₁(5):</p>
+<pre><code>⎡2 1 0 0⎤
+⎢0 2 0 0⎥
+⎢0 0 2 0⎥
+⎣0 0 0 5⎦</code></pre>
+<p>Two matrices are similar, meaning they represent the same linear map in different bases, exactly when they have the same Jordan form, or more generally the same rational canonical form.</p>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+</body>
+</html>

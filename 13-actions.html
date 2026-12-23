@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group actions and Sylow · Abstract Algebra</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Part I · Groups</p>
+<h1>Group actions and the Sylow theorems</h1>
+<div class="dfref">Dummit &amp; Foote: Chapter 4 (4.1–4.6)</div>
+<p class="lede">Most of the theorems about finite groups come from one technique: let the group act on a well-chosen set, then count orbits.</p>
+
+<h2>Actions, orbits and stabilizers</h2>
+<div class="def"><span class="term">Action.</span> A group G acts on a set X if each g gives a map x ↦ g·x such that e·x = x and g·(h·x) = (gh)·x. Equivalently, an action is a homomorphism G → S<sub>X</sub>, the group of all permutations of X. This homomorphism is called the <strong>permutation representation</strong> of the action.</div>
+<p>The <strong>orbit</strong> of x is everything x can be moved to: G·x = {g·x : g ∈ G}. The <strong>stabilizer</strong> G<sub>x</sub> is the set of moves that leave x where it is. Orbits split X into separate pieces, the same way cosets split G.</p>
+<div class="thm"><span class="term">Orbit–stabilizer theorem.</span> |G·x| = [G : G<sub>x</sub>] = |G| / |G<sub>x</sub>|. The number of places x can go equals the number of moves divided by the number of moves that leave x fixed.</div>
+<p>Example: D4 acting on the 4 corners of a square. Any corner can be moved to any other, so the orbit has size 4. The stabilizer of a corner is {e, the diagonal mirror through that corner}, of size 2. And 4 = 8 / 2.</p>
+
+<h2>Three actions every group has</h2>
+<table>
+<tr><th>Action</th><th>What it proves</th></tr>
+<tr><td>G on itself by left multiplication, g·x = gx</td><td><strong>Cayley's theorem:</strong> every group of order n is isomorphic to a subgroup of S<sub>n</sub>.</td></tr>
+<tr><td>G on the cosets of a subgroup H</td><td>If [G : H] = p is the smallest prime dividing |G|, then H is normal.</td></tr>
+<tr><td>G on itself by conjugation, g·x = gxg⁻¹</td><td>The class equation, and from it, that every p-group has a nontrivial center.</td></tr>
+</table>
+
+<h2>Conjugation and the class equation</h2>
+<p>Under conjugation, the orbits are the <strong>conjugacy classes</strong>. The stabilizer of x is its centralizer. In S<sub>n</sub>, two permutations are conjugate exactly when they have the same cycle shape, so conjugacy classes in S<sub>n</sub> correspond to partitions of n. Splitting G into classes gives</p>
+<p style="text-align:center"><strong>|G| = |Z(G)| + Σ [G : C<sub>G</sub>(g<sub>i</sub>)]</strong></p>
+<p>where the sum runs over one representative g<sub>i</sub> from each class with more than one element.</p>
+<div data-widget="classes" data-group="S4"></div>
+<p class="small">S4 has 5 classes, matching the 5 cycle shapes: e, (12), (12)(34), (123), (1234). Their sizes are 1 + 6 + 3 + 8 + 6 = 24.</p>
+<p><strong>p-groups have nontrivial center.</strong> If |G| = pⁿ, every class not in the center has size a power of p greater than 1, so divisible by p. That forces |Z(G)| to be divisible by p as well. One consequence is that every group of order p² is abelian.</p>
+
+<h2>Counting with symmetry</h2>
+<p>Burnside's lemma (also due to Cauchy and Frobenius): the number of orbits equals the average number of points each group element leaves fixed. It counts objects "up to symmetry", such as necklaces, colourings, molecules or board positions, without listing them.</p>
+<div data-widget="burnside"></div>
+
+<h2>The Sylow theorems</h2>
+<p>Lagrange says subgroup sizes must divide |G|, but a group need not have a subgroup of every such size. For prime powers it always does. Write |G| = pᵃ·m with p not dividing m. A subgroup of order pᵃ is called a <strong>Sylow p-subgroup</strong>.</p>
+<div class="thm"><span class="term">Sylow's theorems.</span> (1) Sylow p-subgroups exist. (2) Any two are conjugate, and every p-subgroup is contained in one. (3) Their number n<sub>p</sub> divides m and satisfies n<sub>p</sub> ≡ 1 (mod p). In particular, n<sub>p</sub> = 1 exactly when the Sylow p-subgroup is normal.</div>
+<p>Applied to small orders, these alone settle a lot. For example, every group of order 15 is cyclic: n<sub>3</sub> must divide 5 and be ≡ 1 mod 3, so n<sub>3</sub> = 1. Likewise n<sub>5</sub> must divide 3 and be ≡ 1 mod 5, so n<sub>5</sub> = 1. Both Sylow subgroups are therefore normal and intersect trivially, so G ≅ Z<sub>3</sub> × Z<sub>5</sub> ≅ Z<sub>15</sub>.</p>
+<div data-widget="sylow"></div>
+<p class="small">Try 60: counting does not exclude a simple group, and indeed A5 is simple, the smallest non-abelian simple group. Try 30, 56 and 105: the counts force a normal subgroup, sometimes only after an extra element-counting argument, which D&amp;F work through in §4.5.</p>
+
+<h2>Automorphisms</h2>
+<p>An <strong>automorphism</strong> is an isomorphism from G to itself. The automorphisms form a group Aut(G). Conjugation by g is always an automorphism; these are the <strong>inner</strong> automorphisms, and they form a group isomorphic to G/Z(G). For example, Aut(Z<sub>n</sub>) ≅ (Z<sub>n</sub>)<sup>×</sup>. Automorphism groups are the ingredient needed for semidirect products in the next chapter.</p>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+</body>
+</html>

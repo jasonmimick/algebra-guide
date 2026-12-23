@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The whole subject in two sentences each · Abstract Algebra</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.tldr { margin: 1.8rem 0; }
+.tldr h3 { margin-bottom: 0.3rem; }
+.tldr p { font-size: 1.08rem; margin: 0; }
+.final { border: 2px solid var(--accent); border-radius: 12px; padding: 1.4rem 1.6rem; margin: 3rem 0 1rem; background: var(--panel); }
+.final p { font-size: 1.2rem; line-height: 1.55; }
+.final .label { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 0.6rem; }
+</style>
+</head>
+<body>
+<main>
+<p class="chapter-label">The end</p>
+<h1>The whole subject, two sentences per part</h1>
+<p class="lede">If you have to explain it to someone in an elevator, this is what to say: no jargon you haven't defined, and nothing left out that matters.</p>
+
+<div class="tldr"><h3>Monoid vs group</h3>
+<p>A monoid is any way of combining things where grouping doesn't matter and there is a "do nothing" element, like gluing strings together. A group is a monoid where every action can be undone, and being able to undo is what lets you subtract, roll back and compute differences.</p></div>
+
+<div class="tldr"><h3>Groups</h3>
+<p>A group is the set of moves that leave something looking the same, like the 8 ways to turn and flip a square onto itself. Group theory finds out what every such set of moves must look like, just from the fact that moves can be combined and undone.</p></div>
+
+<div class="tldr"><h3>Subgroups, quotients, Lagrange</h3>
+<p>Smaller groups fit inside larger ones in equal-sized slices, so their sizes always divide the size of the big group. When the slicing is the same from the left and the right, the slices themselves form a new, smaller group, the way clock arithmetic is the integers with every 12 treated as 0.</p></div>
+
+<div class="tldr"><h3>Actions and Sylow</h3>
+<p>Let a group move the points of some set, count how the points group into orbits, and the counts reveal facts about the group itself. Sylow's theorems use this to show that a group of a given size must contain subgroups of certain sizes, often enough to pin down the group completely.</p></div>
+
+<div class="tldr"><h3>Rings and fields</h3>
+<p>A ring is a set where you can add, subtract and multiply, like the integers or polynomials. A field is a ring where you can also divide by anything except zero, and clock arithmetic with a prime number of hours is the simplest example.</p></div>
+
+<div class="tldr"><h3>Factorisation</h3>
+<p>The integers split uniquely into primes because you can always divide with remainder, and any ring where that kind of division works inherits the same unique splitting. In some rings it fails, for example 6 = 2·3 = (1+√−5)(1−√−5), and that failure is why the idea of an ideal was invented.</p></div>
+
+<div class="tldr"><h3>Modules</h3>
+<p>A module is a vector space where the scalars only need to be a ring, which covers both abelian groups and matrices acting on vectors. One theorem about modules then classifies every finite abelian group and puts every matrix into Jordan form, because the two results are the same theorem applied to different rings.</p></div>
+
+<div class="tldr"><h3>Field extensions</h3>
+<p>Adding a missing root to a field, like √2 to the rationals, gives a bigger field that is a vector space over the old one, and its dimension measures how much you added. Every ruler-and-compass construction only ever adds dimension 2 at a time, so a length needing dimension 3, like the cube root of 2, can never be constructed.</p></div>
+
+<div class="tldr"><h3>Categories</h3>
+<p>A category is a collection of things with arrows between them that can be chained, and it describes groups, rings and modules all at once by focusing on the maps between them rather than what is inside. A monoid turns out to be a category with one object, and a group is that same category where every arrow can be reversed.</p></div>
+
+<div class="final">
+<p class="label">Galois theory, in two sentences</p>
+<p>The roots of a polynomial can be shuffled in certain ways without breaking any equation they satisfy, and those allowed shuffles form a group. Everything about the roots, including whether a formula using only +, −, ×, ÷ and square, cube or higher roots can find them, can be read off from that group: that is why such formulas exist for degree 4 and cannot exist for degree 5.</p>
+</div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The one-operation ladder · Abstract Algebra</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Start here</p>
+<h1>The one-operation ladder</h1>
+<p class="lede">Each step adds one rule to the step below. Every structure on a higher step is also an example of every step below it.</p>
+
+<pre><code>Magma          closure only: combining two elements gives an element
+  ↓ + associativity
+Semigroup      grouping doesn't matter
+  ↓ + identity
+Monoid         there is a "do nothing" element
+  ↓ + inverses
+Group          everything can be undone
+  ↓ + commutativity
+Abelian group  order doesn't matter either</code></pre>
+
+<h2>One example that stops at each step</h2>
+<table>
+<tr><th>Structure</th><th>Example</th><th>Why it doesn't reach the next step</th></tr>
+<tr><td>Not even a magma</td><td>Subtraction on {0, 1, 2, 3}</td><td>0 − 1 = −1 leaves the set.</td></tr>
+<tr><td><strong>Magma</strong></td><td>Rock-paper-scissors, "winner of"</td><td>(R vs P) vs S = S, but R vs (P vs S) = R.</td></tr>
+<tr><td><strong>Semigroup</strong></td><td>"Keep the later one" (last write wins)</td><td>No element acts as "do nothing" from both sides.</td></tr>
+<tr><td><strong>Monoid</strong></td><td>max on {0, 1, 2, 3}; multiplication mod n</td><td>Nothing (or 0) can be undone.</td></tr>
+<tr><td><strong>Group</strong></td><td>Symmetries of a square; shuffles of 3 items</td><td>Order matters: rotate then mirror ≠ mirror then rotate.</td></tr>
+<tr><td><strong>Abelian group</strong></td><td>Addition mod n; XOR</td><td>Top of the ladder.</td></tr>
+</table>
+
+<div data-widget="tester" data-start="rps" data-title="Structure tester: all examples"></div>
+
+<h2>Structures beside the ladder</h2>
+<p>The ladder is not the only path. Adding or dropping rules in other orders gives structures that are just as useful.</p>
+<div class="def"><span class="term">Commutative monoid.</span> Order doesn't matter, but there is still no undo. A counter that can only increase is one. Partial results can be merged in any order, which is what distributed counters need.</div>
+<div class="def"><span class="term">Semilattice.</span> Associative, commutative and <strong>idempotent</strong> (a·a = a). Examples are max, min, set union and boolean OR. Duplicates and reordering change nothing. This is the mathematical core of conflict-free replicated data types (CRDTs), the data structures behind local-first sync.</div>
+<div class="def"><span class="term">Lattice.</span> Two semilattice operations, join ∨ and meet ∧, that interact properly. Examples are subsets under ∪ and ∩, divisors under lcm and gcd, and role or permission levels. The subgroups of a group also form a lattice (see Part I).</div>
+<div class="def"><span class="term">Quasigroup and loop.</span> These keep "every equation a·x = b has exactly one solution" but drop associativity. Their tables are Latin squares, the same constraint as a Sudoku grid.</div>
+
+<h2>What each rule buys a system</h2>
+<table>
+<tr><th>Property</th><th>What it allows</th><th>Typical place it matters</th></tr>
+<tr><td>Associative</td><td>Batching, parallel reduction, caching partial results</td><td>Aggregations, map-reduce, streaming windows</td></tr>
+<tr><td>Identity</td><td>A safe empty or default value</td><td>Initial state, empty batches</td></tr>
+<tr><td>Inverse</td><td>Undo, rollback, diff and patch, subtracting a range</td><td>Editors, ledgers, migrations</td></tr>
+<tr><td>Commutative</td><td>Replicas can apply updates in any order and agree</td><td>Sync between devices, distributed counters</td></tr>
+<tr><td>Idempotent</td><td>Retries and duplicate deliveries are harmless</td><td>Webhooks, at-least-once message queues</td></tr>
+</table>
+
+<h2>Generators: a first look ahead</h2>
+<p>In a group you can often reach every element by repeating a single element. Here is Z<sub>12</sub>, clock arithmetic with 12 positions. This idea becomes cyclic groups and subgroups in Part I.</p>
+<div data-widget="generators"></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+</body>
+</html>

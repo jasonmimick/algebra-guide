@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rings, ideals, quotients · Abstract Algebra</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Part II · Rings</p>
+<h1>Rings, ideals and quotient rings</h1>
+<div class="dfref">Dummit &amp; Foote: Chapter 7 (7.1–7.6)</div>
+<p class="lede">A ring has two operations, + and ×, tied together by the distributive law. The integers, polynomials, matrices and clock arithmetic are all rings. Ideals play the role that normal subgroups played for groups.</p>
+
+<h2>Definition</h2>
+<div class="def"><span class="term">Ring.</span> A set R with + and × such that (R, +) is an abelian group, × is associative, and a(b + c) = ab + ac and (a + b)c = ac + bc. D&amp;F do not require a multiplicative identity 1 in general; when one exists, R is a <strong>ring with identity</strong>. R is <strong>commutative</strong> if ab = ba.</div>
+
+<h2>The two-operation ladder</h2>
+<pre><code>Semiring           + and × both monoids, no subtraction
+  ↓ + additive inverses
+Ring               (R, +) an abelian group, × associative, distributive
+  ↓ + × commutative
+Commutative ring
+  ↓ + no zero divisors (ab = 0 ⇒ a = 0 or b = 0)
+Integral domain
+  ↓ + every nonzero element has a × inverse
+Field</code></pre>
+<table>
+<tr><th>Structure</th><th>Example</th><th>Why it isn't the next level up</th></tr>
+<tr><td><strong>Semiring</strong></td><td>ℕ; (min, +), the tropical semiring used in shortest-path algorithms; (OR, AND) on booleans, used for reachability</td><td>No subtraction</td></tr>
+<tr><td><strong>Ring</strong></td><td>n×n matrices; the quaternions ℍ</td><td>AB ≠ BA in general</td></tr>
+<tr><td><strong>Commutative ring</strong></td><td>Z<sub>12</sub></td><td>3 × 4 = 0: zero divisors</td></tr>
+<tr><td><strong>Integral domain</strong></td><td>ℤ; polynomials ℤ[x]</td><td>2 has no inverse in ℤ</td></tr>
+<tr><td><strong>Field</strong></td><td>ℚ, ℝ, ℂ, Z<sub>p</sub> for p prime, GF(2⁸)</td><td>Top of this ladder</td></tr>
+</table>
+<p>A ring in which every nonzero element has an inverse but × need not commute is a <strong>division ring</strong>. The quaternions ℍ are the standard example. By Wedderburn's theorem, every <em>finite</em> division ring is commutative, so it is a field.</p>
+
+<div data-widget="field"></div>
+<p class="small">Every finite integral domain is a field: multiplying by a nonzero a is injective, and an injective map from a finite set to itself is a bijection, so something times a equals 1. In the widget, either a row has a 1 (green) or a zero divisor (red). The nonzero rows never have neither.</p>
+
+<h2>More examples</h2>
+<ul>
+<li><strong>Polynomial rings</strong> R[x]. If R is an integral domain, then deg(fg) = deg f + deg g, so R[x] is an integral domain too.</li>
+<li><strong>Matrix rings</strong> M<sub>n</sub>(R). These are non-commutative, with zero divisors, for n ≥ 2.</li>
+<li><strong>Group rings</strong> R[G]. These are formal sums of group elements with coefficients in R. They connect groups to rings, and are central in representation theory.</li>
+<li><strong>Rings of functions</strong>, such as continuous functions ℝ → ℝ under pointwise + and ×.</li>
+<li><strong>Quadratic integer rings</strong> such as ℤ[i] = {a + bi} (Gaussian integers) and ℤ[√−5]. These are the main examples in the next chapter.</li>
+</ul>
+
+<h2>Ideals and quotient rings</h2>
+<div class="def"><span class="term">Ideal.</span> A subset I ⊆ R that is an additive subgroup and <strong>absorbs multiplication</strong>: r·a ∈ I and a·r ∈ I for every r ∈ R and a ∈ I. Ideals are exactly the kernels of ring homomorphisms, just as normal subgroups are exactly the kernels of group homomorphisms.</div>
+<p>The quotient ring R/I has the cosets a + I as elements, with (a + I) + (b + I) = (a + b) + I and (a + I)(b + I) = ab + I. Absorption is exactly what makes the product well defined. Example: ℤ/12ℤ = Z<sub>12</sub>.</p>
+<p>The four isomorphism theorems carry over unchanged from groups. The most used is R / ker φ ≅ im φ. For example, evaluating polynomials at i is a homomorphism ℝ[x] → ℂ with kernel (x² + 1), so ℝ[x]/(x² + 1) ≅ ℂ. That is a precise way to say the complex numbers are the real numbers with a square root of −1 added.</p>
+
+<h2>Prime and maximal ideals</h2>
+<p>In a commutative ring R with 1:</p>
+<table>
+<tr><th>Ideal</th><th>Definition</th><th>Quotient R/I is…</th></tr>
+<tr><td>Prime P</td><td>ab ∈ P ⇒ a ∈ P or b ∈ P (and P ≠ R)</td><td>an integral domain</td></tr>
+<tr><td>Maximal M</td><td>No ideal lies strictly between M and R</td><td>a field</td></tr>
+</table>
+<p>So every maximal ideal is prime. In ℤ, the ideal (n) is maximal exactly when n is prime, which explains when Z<sub>n</sub> is a field. In ℤ[x], the ideal (x) is prime but not maximal: ℤ[x]/(x) ≅ ℤ is a domain but not a field. The ideal (2, x) is maximal: ℤ[x]/(2, x) ≅ Z<sub>2</sub>.</p>
+
+<h2>The Chinese remainder theorem for rings</h2>
+<div class="thm"><span class="term">Theorem.</span> If ideals I and J satisfy I + J = R (they are <strong>comaximal</strong>), then R/(I ∩ J) ≅ R/I × R/J. For integers this says Z<sub>mn</sub> ≅ Z<sub>m</sub> × Z<sub>n</sub> as rings when gcd(m, n) = 1.</div>
+<p>In practice, computing mod mn can be done separately mod m and mod n, in parallel, and the results recombined. RSA implementations use this to speed up decryption, and multi-modular algorithms in computer algebra are built on it.</p>
+<div data-widget="crt"></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+</body>
+</html>
