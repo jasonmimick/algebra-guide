@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group tables are Sudokus · First proofs (beginner mathematician edition)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Proofs about groups · cancellation</p>
+<h1>Group tables are Sudokus</h1>
+<div class="story"><b>Picture this</b>Look at the table for any group below. Pick any row: every element appears in it exactly once. Same for every column, like a Sudoku. Switch groups and check. Is that a coincidence?</div>
+<div data-widget="cayley" data-group="S3"></div>
+
+<h2>Cancelling</h2>
+<p>In school algebra, if 3x = 3y you divide both sides by 3 and get x = y. Groups don't have division, but they have undo, which works the same way.</p>
+
+<div class="claim"><b>Claim (cancellation)</b><p>In a group, if a · b = a · c, then b = c.</p></div>
+<div class="proof"><ol>
+<li>Start from a · b = a · c.<span class="why">Given.</span></li>
+<li>a⁻¹ · (a · b) = a⁻¹ · (a · c).<span class="why">Combine both sides with a⁻¹ on the left. Doing the same thing to equal things gives equal results.</span></li>
+<li>(a⁻¹ · a) · b = (a⁻¹ · a) · c.<span class="why">Brackets don't matter.</span></li>
+<li>e · b = e · c.<span class="why">a⁻¹ · a = e.</span></li>
+<li>b = c.<span class="why">e is the identity.</span></li>
+</ol></div>
+
+<div class="claim"><b>Claim (the Sudoku property)</b><p>In the table of a finite group, each element appears exactly once in every row.</p></div>
+<div class="proof"><ol>
+<li>Row a lists a · x for every element x of the group. A group with n elements has n entries in each row.<span class="why">How the table is built.</span></li>
+<li>No element appears twice in row a: if a · b = a · c then b = c, so different columns give different entries.<span class="why">Cancellation.</span></li>
+<li>So row a has n different entries, all taken from a group with only n elements.<span class="why">Steps 1 and 2.</span></li>
+<li>n different things chosen from n things must include every one of them. So every element appears, exactly once.<span class="why">Counting.</span></li>
+</ol></div>
+<p>Columns work the same way, cancelling on the right instead.</p>
+
+<div class="tool"><b>Technique: cancellation</b><p>If two expressions are equal, you may do the same thing to both. In a group, combining both sides with a⁻¹ undoes a. Check which side you combine on: a⁻¹ · (a · b) works, but (a · b) · a⁻¹ doesn't simplify unless the group lets you swap order.</p></div>
+
+<div data-widget="steps" data-title="Put the proof in order" data-steps="Suppose a · b = a · c. | Combine both sides with a⁻¹ on the left: a⁻¹ · (a · b) = a⁻¹ · (a · c). | Move the brackets: (a⁻¹ · a) · b = (a⁻¹ · a) · c. | a⁻¹ · a = e, so e · b = e · c. | e does nothing, so b = c."></div>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li>The proof of <a href="lagrange.html">Lagrange's theorem</a> uses cancellation to show that pieces of a group all have the same size.</li>
+<li>The counting step ("n different things from n things include all of them") comes back on the <a href="clock.html">next page</a>, where it is called the pigeonhole principle.</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>In a group you can cancel: if a · b = a · c, combining both sides with a⁻¹ gives b = c. That means no row of a group table repeats an element, so each row, like a Sudoku row, contains every element exactly once.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/proofs.js"></script>
+</body>
+</html>

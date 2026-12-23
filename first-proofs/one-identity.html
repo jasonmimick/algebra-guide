@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Only one 'do nothing' · First proofs (beginner mathematician edition)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Proofs about groups · uniqueness</p>
+<h1>Only one "do nothing"</h1>
+<div class="story"><b>Picture this</b>For adding numbers, 0 is the "do nothing" number: 5 + 0 = 5. For multiplying, it's 1. For rotating a square, it's "rotate 0°". Could some collection of moves have <em>two different</em> do-nothing moves?</div>
+
+<h2>The rules of a group</h2>
+<p>A <strong>group</strong> is a set of things with a way to combine any two of them, written a · b, that follows four rules:</p>
+<div class="rule"><b>The group rules</b>
+<p>1. <strong>Closed</strong>: combining two things in the set gives something in the set.</p>
+<p>2. <strong>Brackets don't matter</strong>: (a · b) · c = a · (b · c).</p>
+<p>3. <strong>Do nothing</strong>: there is an element e with e · a = a and a · e = a for every a. It is called the <strong>identity</strong>.</p>
+<p>4. <strong>Undo</strong>: every a has an element a⁻¹ with a · a⁻¹ = e and a⁻¹ · a = e. It is called the <strong>inverse</strong> of a.</p></div>
+<p>Examples: whole numbers (including negatives) with +; the 8 ways to rotate and flip a square; the 12 hours on a clock with "add hours". The table below shows the combinations for a few groups. Find the row that just copies the header row: that's the identity.</p>
+<div data-widget="cayley" data-group="Z4"></div>
+
+<p>Rule 3 says there is <em>an</em> identity. It doesn't say there's only one. In every example there is only one. Can we prove that's always true, for every group, including ones nobody has written down?</p>
+
+<div class="claim"><b>Claim</b><p>A group has only one identity.</p></div>
+<div class="proof"><ol>
+<li>Suppose e and f are both identities. We'll show e = f.<span class="why">To show there's only one, assume two and show they're the same.</span></li>
+<li>e · f = f.<span class="why">e is an identity, so e · (anything) = that thing.</span></li>
+<li>e · f = e.<span class="why">f is an identity, so (anything) · f = that thing.</span></li>
+<li>So e = f.<span class="why">Both equal e · f.</span></li>
+</ol></div>
+<p>The trick is to look at one expression, e · f, in two ways. Each way uses a different one of the two identities.</p>
+
+<div class="tool"><b>Technique: uniqueness</b><p>To prove there is only one thing with some property, suppose two things x and y both have it, then show x = y.</p></div>
+
+<h2>Your turn: only one undo</h2>
+<p>The same technique shows that each element has only one inverse. Suppose b and c are both inverses of a. This proof is a single line, b = b·e = b·(a·c) = (b·a)·c = e·c = c, broken into steps. Each step uses one group rule. Put them in order.</p>
+<div data-widget="steps" data-title="Put the proof in order: only one inverse" data-steps="Suppose b and c are both inverses of a. | b = b · e, because e is the identity. | b · e = b · (a · c), because c is an inverse of a, so a · c = e. | b · (a · c) = (b · a) · c, because brackets don't matter. | (b · a) · c = e · c, because b is an inverse of a, so b · a = e. | e · c = c, because e is the identity. So b = c."></div>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li>Because the inverse is unique, it's fine to give it a name, a⁻¹. You'll use that on the <a href="socks-shoes.html">next page</a>.</li>
+<li>The same proof works for any "do nothing": the empty string for joining text, the empty list, the number 0 for adding.</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>A group can't have two different do-nothing elements: if e and f both were, then e · f would equal both f and e, so e = f. Proving there is only one of something usually goes this way: suppose there are two and show they are the same.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/proofs.js"></script>
+</body>
+</html>

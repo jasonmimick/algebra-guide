@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first proof · First proofs (beginner mathematician edition)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Getting started · direct proof</p>
+<h1>Your first proof</h1>
+<div class="story"><b>Picture this</b>Multiply two odd numbers: 3 × 5 = 15, 7 × 9 = 63, 11 × 13 = 143. Always odd. After the last page you know that checking isn't enough. So how do you show it's true for every pair of odd numbers, including ones with a million digits?</div>
+
+<h2>Start with what the words mean</h2>
+<p>You can't prove anything about "odd" until you say exactly what odd means. Mathematicians turn every word into an equation:</p>
+<div class="rule"><b>Definitions</b>
+<p>A whole number is <strong>even</strong> if it equals 2k for some whole number k. (8 = 2 × 4.)</p>
+<p>A whole number is <strong>odd</strong> if it equals 2k + 1 for some whole number k. (9 = 2 × 4 + 1.)</p></div>
+<p>The letter k lets one sentence describe infinitely many numbers at once. That's what makes a proof about all of them possible.</p>
+
+<div class="claim"><b>Claim</b><p>If a and b are odd, then a × b is odd.</p></div>
+<div class="proof"><ol>
+<li>Since a is odd, a = 2j + 1 for some whole number j.<span class="why">Definition of odd.</span></li>
+<li>Since b is odd, b = 2k + 1 for some whole number k.<span class="why">Definition of odd. Use a different letter: a and b may be different numbers.</span></li>
+<li>a × b = (2j + 1)(2k + 1) = 4jk + 2j + 2k + 1.<span class="why">Expand the brackets.</span></li>
+<li>That equals 2(2jk + j + k) + 1.<span class="why">Take 2 out of the first three terms.</span></li>
+<li>2jk + j + k is a whole number, so a × b has the form 2(whole number) + 1. That means a × b is odd.<span class="why">Definition of odd, used backwards.</span></li>
+</ol></div>
+<p>Look at the shape: start from the definitions of the things you're given, do some algebra, and arrive at the definition of the thing you want. Most proofs you'll write at first look like this.</p>
+
+<div class="tool"><b>Technique: direct proof</b><p>Write down what you're given, using definitions. Write down what you want, using definitions. Then use algebra to get from the first to the second.</p></div>
+
+<h2>Your turn</h2>
+<p>Here is the same kind of proof for "even + even = even", with the steps mixed up.</p>
+<div data-widget="steps" data-title="Put the proof in order" data-steps="Suppose a and b are even. | Then a = 2j and b = 2k for some whole numbers j and k. | So a + b = 2j + 2k = 2(j + k). | j + k is a whole number, so a + b is even."></div>
+<p class="small">Try a few more on paper: even × anything = even; odd + odd = even. Each one is four or five lines.</p>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li><a href="root-two.html">√2 is not a fraction</a> uses this result: if p² is even, then p is even (because if p were odd, p² = p × p would be odd).</li>
+<li>Even and odd is clock arithmetic on a clock with 2 hours; see <a href="clock.html">division on a prime clock</a>.</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>To prove something about every odd number, write odd as 2k + 1 so one letter stands for all of them at once. Expanding (2j + 1)(2k + 1) gives 2(2jk + j + k) + 1, which is odd, and that is a complete proof.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/proofs.js"></script>
+</body>
+</html>

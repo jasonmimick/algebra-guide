@@ -1,6 +1,6 @@
 # algebra-guide
 
-Abstract algebra explained for six audiences, one folder per edition. Static
+Abstract algebra explained for seven audiences, one folder per edition. Static
 HTML/CSS/JS, no build step, no dependencies. GitHub Pages serves `main` from
 the repo root: https://jasonmimick.github.io/algebra-guide/
 
@@ -15,8 +15,15 @@ the repo root: https://jasonmimick.github.io/algebra-guide/
     from `assets/parts.js` (`SITE_PARTS`, `SITE_BRAND`); extra widgets
     (caesar, weekday) in `assets/more.js`. older-adults has a larger-type
     block at the end of its style.css.
+  - `first-proofs/` v7: high-school intro to proofs, one technique per page
+    (counterexample, direct, uniqueness, rules, cancellation, pigeonhole,
+    contradiction, induction, then Lagrange). Same parts.js pattern as v4+;
+    its own widgets (claim, steps, pigeon, root2, odds) are in
+    `assets/proofs.js`. Page shape: story → widget → claim → numbered proof
+    with grey reasons → technique box → steps-ordering widget → meet → two
+    sentences. `data-steps` lists the steps in the correct order, split by |.
 - `v1/`, `v2/`: redirect stubs to old URLs.
-- Releases: tags v1.0–v6.0, one per edition.
+- Releases: tags v1.0–v7.0, one per edition.
 - Widget placement: `<div data-widget="name" data-...>`; see `init*`
   functions in each edition's assets (`doubleclick` takes `data-plain="1"`
   to hide code).
@@ -34,4 +41,7 @@ the repo root: https://jasonmimick.github.io/algebra-guide/
 - Local: `python3 -m http.server 8765`
 - Deploy: `git push origin main`
 - Smoke test: jsdom script outside the repo renders every page and drives every
-  control (load parts.js before site.js for v4+ editions).
+  control (load parts.js before site.js for v4+ editions). Inline the scripts
+  into the page (runScripts "dangerously"); separate window.eval calls hide
+  each file's top-level consts from the others and give false errors.
+- Every edition's sidebar has a "← all editions" link to ../index.html.

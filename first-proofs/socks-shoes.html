@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undo in reverse order · First proofs (beginner mathematician edition)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Proofs about groups · working with rules</p>
+<h1>Undo in reverse order</h1>
+<div class="story"><b>Picture this</b>You put on socks, then shoes. To undo that, you take off the shoes first, then the socks. Does undoing in reverse order work for every group, or only for clothes?</div>
+<div data-widget="square"></div>
+<p class="small">Try it: press <strong>Rotate 90°</strong> then <strong>Mirror ↔</strong>. To undo, do the mirror again, then rotate 90° three more times (that's a 270° rotation, which undoes 90°): you're back to the start. Now reset and undo in the wrong order: Rotate, Mirror, then rotate three times, then mirror. You end up turned 180°.</p>
+
+<div class="claim"><b>Claim</b><p>In any group, the inverse of a · b is b⁻¹ · a⁻¹. In symbols: (a · b)⁻¹ = b⁻¹ · a⁻¹.</p></div>
+<p>To prove something is the inverse of a · b, we have to show it does what an inverse does: combined with a · b, it gives e. Thanks to the <a href="one-identity.html">last page</a>, there's only one such element, so if b⁻¹ · a⁻¹ does the job, it <em>is</em> the inverse.</p>
+<div class="proof"><ol>
+<li>(a · b) · (b⁻¹ · a⁻¹) = a · (b · b⁻¹) · a⁻¹.<span class="why">Brackets don't matter, so move them.</span></li>
+<li>= a · e · a⁻¹.<span class="why">b · b⁻¹ = e, by the definition of inverse.</span></li>
+<li>= a · a⁻¹.<span class="why">e is the identity.</span></li>
+<li>= e.<span class="why">Definition of inverse.</span></li>
+<li>In the same way, (b⁻¹ · a⁻¹) · (a · b) = b⁻¹ · (a⁻¹ · a) · b = b⁻¹ · e · b = b⁻¹ · b = e.<span class="why">The same steps, the other way round.</span></li>
+<li>So b⁻¹ · a⁻¹ is an inverse of a · b, and since inverses are unique, it is <em>the</em> inverse.<span class="why">Uniqueness of inverses (previous page).</span></li>
+</ol></div>
+<p>Every step used exactly one rule: brackets, identity, or inverse. You can't use anything else. In particular, you can't swap the order of a and b, because groups don't promise that a · b = b · a. (For the square they're often different, as the widget shows.)</p>
+
+<div class="tool"><b>Technique: working with rules</b><p>When you prove something about all groups, you may only use the group rules and facts already proved from them. Write the rule you used next to each step. If you can't name one, that step is a gap.</p></div>
+
+<div data-widget="steps" data-title="Put the proof in order" data-steps="Start with (a · b) · (b⁻¹ · a⁻¹). | Brackets don't matter, so it equals a · (b · b⁻¹) · a⁻¹. | b · b⁻¹ = e, so it equals a · e · a⁻¹. | e does nothing, so it equals a · a⁻¹. | a · a⁻¹ = e."></div>
+<p class="small">A common mistake is to write (a · b)⁻¹ = a⁻¹ · b⁻¹. Try "proving" that one and see which step fails.</p>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li>Matrices in algebra 2 and beyond: (AB)⁻¹ = B⁻¹A⁻¹ is the same theorem.</li>
+<li>Undo in apps, and rolling back changes in a database: the last change is reversed first.</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>To undo a then b, you undo b first and then a, in every group: (a · b)⁻¹ = b⁻¹ · a⁻¹. The proof combines them, moves brackets, and cancels from the middle outward, using only the group rules.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/proofs.js"></script>
+</body>
+</html>

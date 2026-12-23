@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two sentences each · First proofs (beginner mathematician edition)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Wrap-up</p>
+<h1>Everything in two sentences</h1>
+<p class="lede">Each proof in this edition, short enough to remember and explain to someone else.</p>
+
+<div class="tldr"><h3><a href="checking.html">Checking isn't proving</a></h3>
+<p>However many examples you check, a claim about infinitely many numbers can still fail on the next one, as n² + n + 41 does at n = 40. One counterexample proves a claim false, but only a proof can show it is true.</p></div>
+
+<div class="tldr"><h3><a href="even.html">Your first proof</a></h3>
+<p>To prove something about every odd number, write odd as 2k + 1 so one letter stands for all of them at once. Expanding (2j + 1)(2k + 1) gives 2(2jk + j + k) + 1, which is odd, and that is a complete proof.</p></div>
+
+<div class="tldr"><h3><a href="one-identity.html">Only one "do nothing"</a></h3>
+<p>A group can't have two different do-nothing elements: if e and f both were, then e · f would equal both f and e, so e = f. Proving there is only one of something usually goes this way: suppose there are two and show they are the same.</p></div>
+
+<div class="tldr"><h3><a href="socks-shoes.html">Undo in reverse order</a></h3>
+<p>To undo a then b, you undo b first and then a, in every group: (a · b)⁻¹ = b⁻¹ · a⁻¹. The proof combines them, moves brackets, and cancels from the middle outward, using only the group rules.</p></div>
+
+<div class="tldr"><h3><a href="sudoku.html">Group tables are Sudokus</a></h3>
+<p>In a group you can cancel: if a · b = a · c, combining both sides with a⁻¹ gives b = c. That means no row of a group table repeats an element, so each row, like a Sudoku row, contains every element exactly once.</p></div>
+
+<div class="tldr"><h3><a href="clock.html">Division on a prime clock</a></h3>
+<p>On a clock with a prime number p of hours, multiplying the nonzero hours by any nonzero a gives p − 1 different nonzero answers. With p − 1 answers in p − 1 slots, one of them is 1, so every nonzero a has a "1/a" and you can divide.</p></div>
+
+<div class="tldr"><h3><a href="root-two.html">√2 is not a fraction</a></h3>
+<p>If √2 were a fraction p/q in lowest terms, then p² = 2q² would force p to be even, then q to be even, so the fraction could be reduced after all. That contradiction proves √2 is not a fraction, and it is the model for every proof by contradiction.</p></div>
+
+<div class="tldr"><h3><a href="odd-squares.html">Odd numbers add to squares</a></h3>
+<p>Induction proves a statement for every whole number by proving it for 1 and then proving that each case implies the next. For odd numbers, adding the next odd number 2n + 1 to n² gives (n + 1)², so 1 + 3 + … + (2n − 1) = n² for every n.</p></div>
+
+<div class="tldr"><h3><a href="lagrange.html">Lagrange's theorem</a></h3>
+<p>The cosets of a subgroup H split a group G into pieces that don't overlap and all have |H| elements, so |H| divides |G|. Applied to a prime clock, it gives Fermat's little theorem, a^(p−1) = 1, which RSA encryption is built on.</p></div>
+
+<h2>The toolkit, in one line each</h2>
+<ul>
+<li><strong>Counterexample</strong>: one failure disproves a claim about every case.</li>
+<li><strong>Direct proof</strong>: definitions in, algebra, definition out.</li>
+<li><strong>Uniqueness</strong>: suppose two, show they're equal.</li>
+<li><strong>Working with rules</strong>: name the rule behind every step.</li>
+<li><strong>Cancellation</strong>: do the same thing to both sides.</li>
+<li><strong>Pigeonhole</strong>: n different things in n slots fill every slot.</li>
+<li><strong>Contradiction</strong>: assume the opposite and reach something impossible.</li>
+<li><strong>Induction</strong>: prove the first case and that each case gives the next.</li>
+</ul>
+
+<div class="tldr"><h3>Where this leads: Galois theory</h3>
+<p>There are formulas, like the quadratic formula, for solving equations with powers up to 4, but none can exist for powers of 5 or more (Niels Abel proved this in 1824). Around 1830 Évariste Galois explained why: he matched each equation to a group of symmetries of its solutions, and showed a formula exists only when that group can be broken down in a certain way, which for most fifth-power equations it can't.</p></div>
+
+<h2>What next</h2>
+<ul>
+<li>Try writing the "try it yourself" proofs from each page on paper: √3 is irrational, 1 + 2 + … + n = n(n + 1)/2, odd + odd = even.</li>
+<li>For more groups, fields and the ideas behind Galois theory, with proofs, the <a href="../textbook/index.html">Mathematician version</a> covers the whole subject.</li>
+<li>For how the same ideas run apps and websites, see the <a href="../college/index.html">college</a> or <a href="../programmers/index.html">programmers</a> editions.</li>
+</ul>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/proofs.js"></script>
+</body>
+</html>

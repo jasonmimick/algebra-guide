@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odd numbers add to squares · First proofs (beginner mathematician edition)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Proofs about numbers · induction</p>
+<h1>Odd numbers add to squares</h1>
+<div class="story"><b>Picture this</b>1 = 1. 1 + 3 = 4. 1 + 3 + 5 = 9. 1 + 3 + 5 + 7 = 16. Adding up the first few odd numbers always seems to give a perfect square. The picture suggests why.</div>
+<div data-widget="odds"></div>
+
+<h2>Proving it for every n</h2>
+<p>The first n odd numbers are 1, 3, 5, …, 2n − 1. (The n-th odd number is 2n − 1: for n = 4 that's 7.) We want to show their sum is n² for every n, and there are infinitely many n.</p>
+<p><strong>Induction</strong> handles this in two parts. First, prove it for n = 1. Second, prove that <em>if</em> it's true for some n, it's also true for n + 1. Together: it's true for 1; the second part with n = 1 gives 2; the second part with n = 2 gives 3; and so on, reaching every whole number.</p>
+
+<div class="claim"><b>Claim</b><p>For every whole number n ≥ 1: 1 + 3 + 5 + … + (2n − 1) = n².</p></div>
+<div class="proof"><ol>
+<li><strong>Base case.</strong> For n = 1 the sum is just 1, and 1² = 1. True.<span class="why">Check the first case directly.</span></li>
+<li><strong>Step.</strong> Suppose that for some n, 1 + 3 + … + (2n − 1) = n².<span class="why">This is the assumption the step is allowed to use.</span></li>
+<li>The next odd number is 2(n + 1) − 1 = 2n + 1. Add it to both sides: 1 + 3 + … + (2n − 1) + (2n + 1) = n² + 2n + 1.<span class="why">Doing the same thing to both sides.</span></li>
+<li>n² + 2n + 1 = (n + 1)².<span class="why">Expand (n + 1)² to check.</span></li>
+<li>So the sum of the first n + 1 odd numbers is (n + 1)². If the claim holds for n, it holds for n + 1.<span class="why">Steps 2 to 4.</span></li>
+<li>By the base case and the step, the claim holds for every n ≥ 1.<span class="why">Induction.</span></li>
+</ol></div>
+<p>Step 4 is the picture: the new layer has 2n + 1 dots and turns an n × n square into an (n + 1) × (n + 1) square.</p>
+
+<div class="tool"><b>Technique: induction</b><p>To prove something for every whole number n: (1) prove it for the first value; (2) assume it for n, and use that to prove it for n + 1. Both parts are needed. A step with no base case proves nothing.</p></div>
+
+<div data-widget="steps" data-title="Put the proof in order" data-steps="Base case: for n = 1, the sum is 1 = 1². | Assume 1 + 3 + … + (2n − 1) = n² for some n. | Add the next odd number, 2n + 1, to both sides. | The right side becomes n² + 2n + 1 = (n + 1)². | So the claim holds for n + 1, and by induction for every n."></div>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li>In a group, the rule aᵐ · aⁿ = aᵐ⁺ⁿ for powers is proved by induction on n.</li>
+<li>Try this one yourself: 1 + 2 + 3 + … + n = n(n + 1)/2. The step adds n + 1 to both sides.</li>
+<li>Programmers use the same reasoning to show a loop or a recursive function is correct.</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>Induction proves a statement for every whole number by proving it for 1 and then proving that each case implies the next. For odd numbers, adding the next odd number 2n + 1 to n² gives (n + 1)², so 1 + 3 + … + (2n − 1) = n² for every n.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/proofs.js"></script>
+</body>
+</html>

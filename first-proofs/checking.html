@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking isn't proving · First proofs (beginner mathematician edition)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Getting started · counterexamples</p>
+<h1>Checking isn't proving</h1>
+<div class="story"><b>Picture this</b>In 1772 Leonhard Euler noticed that the formula n² + n + 41 gives a prime number for n = 0, 1, 2, 3 and onward. Try it yourself: check as many values as you like. How many checks would convince you it always works?</div>
+<div data-widget="claim"></div>
+
+<h2>What went wrong</h2>
+<p>Forty checks in a row passed, and the claim was still false. There are infinitely many whole numbers, so no amount of checking can cover them all. Checking examples is how you form a guess; a proof is how you know the guess is right.</p>
+<p>It works the other way too. To show a claim is <em>false</em>, you only need one example where it fails. That example is called a <strong>counterexample</strong>, and it's the only "proof by example" mathematicians accept.</p>
+
+<div class="claim"><b>Claim</b><p>"n² + n + 41 is prime for every whole number n" is false.</p></div>
+<div class="proof"><ol>
+<li>Take n = 40. Then 40² + 40 = 40 × (40 + 1) = 40 × 41.<span class="why">Factor out 40.</span></li>
+<li>So 40² + 40 + 41 = 40 × 41 + 41.<span class="why">Add 41 to both sides.</span></li>
+<li>That is 41 × (40 + 1) = 41 × 41.<span class="why">Factor out 41.</span></li>
+<li>41 × 41 = 1681 has the factor 41, so it is not prime. The claim fails at n = 40.<span class="why">A prime has no factors other than 1 and itself.</span></li>
+</ol></div>
+<p>Notice that the proof doesn't just say "a computer checked it". It shows <em>why</em> n = 40 fails, in a way you can check by hand.</p>
+
+<div class="tool"><b>Technique: counterexample</b><p>To prove "every X has property P" is false, find one X without property P, and show that it fails.</p></div>
+
+<div data-widget="steps" data-title="Put the proof in order" data-steps="Take n = 40, so 40² + 40 = 40 × 41. | Adding 41 gives 40² + 40 + 41 = 40 × 41 + 41. | Factoring out 41 gives 41 × (40 + 1) = 41 × 41. | 41 × 41 is not prime, so the claim is false."></div>
+
+<h2>Another one to try</h2>
+<p>Here's a claim that held up for a long time: "2ⁿ − 1 is prime whenever n is prime". It works for n = 2, 3, 5 and 7 (giving 3, 7, 31, 127). Check n = 11 on a calculator: 2¹¹ − 1 = 2047. Try dividing it by 23.</p>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li>Every page in this edition: each proof covers <em>all</em> cases, not just the ones in the widget.</li>
+<li>Testing software: passing tests can show bugs exist, never that there are none. That's the same idea in a different field.</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>However many examples you check, a claim about infinitely many numbers can still fail on the next one, as n² + n + 41 does at n = 40. One counterexample proves a claim false, but only a proof can show it is true.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/proofs.js"></script>
+</body>
+</html>

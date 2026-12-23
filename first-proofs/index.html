@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start here · First proofs (beginner mathematician edition)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<div class="hero">
+<p class="chapter-label">Beginner mathematician edition</p>
+<h1>First proofs</h1>
+<p class="lede">In school math you mostly calculate. Mathematicians mostly prove: they explain why something is true for every number, every shape or every group, including the ones nobody has tried yet. This edition teaches you how, one technique at a time, using the ideas from abstract algebra.</p>
+</div>
+
+<h2>What is a proof?</h2>
+<p>A proof is a chain of statements. The first ones are things you already know: definitions, rules you agreed on, or facts proved earlier. Every later statement must follow from the ones before it. The last statement is the thing you wanted to show.</p>
+<p>That's all. A proof doesn't have to be long, clever or full of symbols. It has to leave no gaps: someone who doubts your claim should be able to check each step and find nothing to argue with.</p>
+
+<h2>The toolkit</h2>
+<p>Each page teaches one way of building that chain, and uses it to prove a real fact.</p>
+<table class="big-table">
+<tr><th>Technique</th><th>The idea</th><th>What we prove with it</th></tr>
+<tr><td><a href="checking.html">Counterexample</a></td><td>One example that fails is enough to show a claim is false</td><td>n² + n + 41 is not always prime</td></tr>
+<tr><td><a href="even.html">Direct proof</a></td><td>Start from the definitions and work forward</td><td>odd × odd = odd</td></tr>
+<tr><td><a href="one-identity.html">Uniqueness</a></td><td>Suppose there are two, show they are the same</td><td>a group has only one "do nothing"</td></tr>
+<tr><td><a href="socks-shoes.html">Working with rules</a></td><td>Use only the rules you're allowed, one at a time</td><td>undo steps in reverse order</td></tr>
+<tr><td><a href="sudoku.html">Cancellation</a></td><td>Undo the same thing on both sides</td><td>every group table is a Sudoku</td></tr>
+<tr><td><a href="clock.html">Pigeonhole</a></td><td>n different things in n slots fill every slot</td><td>you can divide on a prime clock</td></tr>
+<tr><td><a href="root-two.html">Contradiction</a></td><td>Assume the opposite and reach something impossible</td><td>√2 is not a fraction</td></tr>
+<tr><td><a href="odd-squares.html">Induction</a></td><td>Prove it for 1, then prove "if n, then n + 1"</td><td>1 + 3 + 5 + … is always a square</td></tr>
+<tr><td><a href="lagrange.html">All of them together</a></td><td>A real theorem from group theory</td><td>Lagrange's theorem</td></tr>
+</table>
+
+<h2>How each page works</h2>
+<ol>
+<li><strong>A question</strong>, with something to try in your browser.</li>
+<li><strong>The claim</strong>, stated exactly.</li>
+<li><strong>The proof</strong>, one numbered step at a time, with the reason for each step in grey.</li>
+<li><strong>The technique</strong>, named, so you can use it again.</li>
+<li><strong>Your turn</strong>: the steps of a proof, mixed up, for you to put back in order.</li>
+<li><strong>In two sentences</strong>: the whole page, short enough to remember.</li>
+</ol>
+<p>You need algebra from school (letters standing for numbers, expanding brackets) and nothing else. If you'd like the ideas themselves explained first, the <a href="../high-school/index.html">high school edition</a> covers them without proofs.</p>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/proofs.js"></script>
+</body>
+</html>

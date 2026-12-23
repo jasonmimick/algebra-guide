@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagrange's theorem · First proofs (beginner mathematician edition)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">A real theorem · putting it together</p>
+<h1>Lagrange's theorem</h1>
+<div class="story"><b>Picture this</b>The 8 symmetries of a square contain smaller groups inside them: the 4 rotations, or "do nothing and flip", which has 2 elements. Click around below. You'll find smaller groups of size 1, 2, 4 and 8, but never 3, 5, 6 or 7. Why only numbers that divide 8?</div>
+<div data-widget="subgroups" data-group="D4"></div>
+
+<h2>The setup</h2>
+<p>A <strong>subgroup</strong> H of a group G is a smaller collection, inside G, that is a group by itself: it contains e, and combining or undoing its elements never leaves H. The number of elements in G is written |G|.</p>
+<p>For each element g of G, the <strong>coset</strong> gH is what you get by combining g with every element of H: gH = {g · h : h in H}. In the widget, click a subgroup and look at the coloured blocks: each block is one coset.</p>
+
+<div class="claim"><b>Lagrange's theorem</b><p>If H is a subgroup of a finite group G, then |H| divides |G|.</p></div>
+<p>The plan: show the cosets split G into pieces that don't overlap and all have the same size, |H|. Then |G| = (number of pieces) × |H|. We prove three facts, then put them together.</p>
+
+<div class="proof"><i>Fact 1: every coset has exactly |H| elements.</i><ol>
+<li>gH lists g · h for every h in H, so it has at most |H| elements.<span class="why">Definition of coset.</span></li>
+<li>If g · h₁ = g · h₂, then h₁ = h₂. So no element is listed twice.<span class="why">Cancellation (<a href="sudoku.html">Sudoku page</a>).</span></li>
+<li>So gH has exactly |H| elements.<span class="why">Steps 1 and 2.</span></li>
+</ol></div>
+
+<div class="proof"><i>Fact 2: every element of G is in some coset.</i><ol>
+<li>g = g · e, and e is in H, so g is in gH.<span class="why">e is in every subgroup, and e does nothing.</span></li>
+</ol></div>
+
+<div class="proof"><i>Fact 3: two cosets are either the same or don't overlap at all.</i><ol>
+<li>Suppose the cosets gH and kH share an element x. We show gH = kH.<span class="why">If they don't share anything, there's nothing to prove.</span></li>
+<li>x = g · h₁ and x = k · h₂ for some h₁, h₂ in H.<span class="why">x is in both cosets.</span></li>
+<li>So g · h₁ = k · h₂, and combining with h₁⁻¹ on the right gives g = k · h₂ · h₁⁻¹.<span class="why">Undo h₁ on both sides.</span></li>
+<li>Any element of gH is g · h for some h in H, which equals k · (h₂ · h₁⁻¹ · h).<span class="why">Substitute step 3.</span></li>
+<li>h₂ · h₁⁻¹ · h is in H, so g · h is in kH. So everything in gH is in kH.<span class="why">H is a subgroup: combining and undoing stay in H.</span></li>
+<li>Swapping the roles of g and k shows everything in kH is in gH. So gH = kH.<span class="why">The same argument with the letters swapped.</span></li>
+</ol></div>
+
+<div class="proof"><i>Putting it together.</i><ol>
+<li>By facts 2 and 3, the different cosets split G into pieces with no overlaps and nothing left out.<span class="why">Every element is in one, and only one, coset.</span></li>
+<li>By fact 1, every piece has |H| elements.<span class="why">Fact 1.</span></li>
+<li>So if there are m different cosets, |G| = m × |H|, and |H| divides |G|.<span class="why">Add up the pieces.</span></li>
+</ol></div>
+
+<div class="tool"><b>Technique: break a big proof into facts</b><p>Real theorems are proved like this: plan the argument, split it into small facts, prove each with the techniques you already have (here: cancellation, uniqueness, and working with rules), then combine them.</p></div>
+
+<div data-widget="steps" data-title="Put the proof in order" data-steps="Every coset gH has exactly |H| elements, by cancellation. | Every element g is in its own coset gH, because g = g · e. | Two cosets that share an element are equal. | So the cosets split G into equal pieces of size |H|. | So |G| = (number of cosets) × |H|, and |H| divides |G|."></div>
+
+<h2>A payoff: Fermat's little theorem</h2>
+<p>Pick any element a of a finite group G and keep combining it with itself: a, a · a, a · a · a, … Eventually you get back to e. The number of steps this takes is the <strong>order</strong> of a, and those powers of a form a subgroup of that size. By Lagrange, the order of a divides |G|.</p>
+<p>Apply this to a prime clock with p hours, using multiplication on the nonzero hours (a group, by the <a href="clock.html">division page</a>). That group has p − 1 elements, so every a satisfies a<sup>p−1</sup> = 1 on the clock. For p = 7 and a = 3: 3⁶ = 729 = 104 × 7 + 1. This is <strong>Fermat's little theorem</strong>, and it's the basis of RSA, the encryption behind https.</p>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li>In every group theory course, usually in the first few weeks. You now know the full proof.</li>
+<li>Switch the widget to other groups: the subgroup sizes always divide the group size.</li>
+<li>The converse is false: a group of size 12 (A4 in the widget) has no subgroup of size 6. Here, finding that counterexample is the proof.</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>The cosets of a subgroup H split a group G into pieces that don't overlap and all have |H| elements, so |H| divides |G|. Applied to a prime clock, it gives Fermat's little theorem, a^(p−1) = 1, which RSA encryption is built on.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/proofs.js"></script>
+</body>
+</html>

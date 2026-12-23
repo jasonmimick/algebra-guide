@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>√2 is not a fraction · First proofs (beginner mathematician edition)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Proofs about numbers · contradiction</p>
+<h1>√2 is not a fraction</h1>
+<div class="story"><b>Picture this</b>A square with sides of length 1 has a diagonal of length √2 (by Pythagoras). The ancient Greeks believed every length was a ratio of whole numbers. Try to find one for √2.</div>
+<div data-widget="root2"></div>
+
+<h2>Proving something can't happen</h2>
+<p>To show something is impossible, there's nothing to compute. Instead: suppose it <em>is</em> possible, follow the consequences, and reach something that can't be true. Then the supposition was wrong.</p>
+<p>We'll use one fact from <a href="even.html">your first proof</a>: <em>if p² is even, then p is even</em>. (If p were odd, p² = p × p would be odd × odd, which is odd.)</p>
+
+<div class="claim"><b>Claim</b><p>√2 cannot be written as a fraction p/q of whole numbers.</p></div>
+<div class="proof"><ol>
+<li>Suppose √2 = p/q for some whole numbers p and q, with the fraction in lowest terms (p and q have no common factor).<span class="why">Assume the opposite. Any fraction can be reduced to lowest terms.</span></li>
+<li>Squaring both sides: 2 = p²/q², so p² = 2q².<span class="why">Algebra.</span></li>
+<li>So p² is even, which means p is even. Write p = 2k.<span class="why">The fact above, then the definition of even.</span></li>
+<li>Then (2k)² = 2q², so 4k² = 2q², so q² = 2k².<span class="why">Substitute and divide by 2.</span></li>
+<li>So q² is even, which means q is even.<span class="why">The same fact again.</span></li>
+<li>Now p and q are both even, so they have the common factor 2. But we said p/q was in lowest terms. That's impossible.<span class="why">Contradiction with step 1.</span></li>
+<li>So the supposition in step 1 was false: √2 is not a fraction.<span class="why">The only assumption we made led to something impossible.</span></li>
+</ol></div>
+<p>The widget's best fractions show the same thing from the other side: p² and 2q² can get within 1 of each other, but never meet.</p>
+
+<div class="tool"><b>Technique: contradiction</b><p>To prove a statement, assume it is false. Reason carefully until you reach something impossible, like a number being both even and odd, or a fraction in lowest terms that can still be reduced. Then the statement must be true.</p></div>
+
+<div data-widget="steps" data-title="Put the proof in order" data-steps="Suppose √2 = p/q in lowest terms. | Then p² = 2q², so p² is even. | So p is even; write p = 2k. | Then 4k² = 2q², so q² = 2k² and q is even. | p and q are both even, so p/q wasn't in lowest terms. Contradiction."></div>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li>Numbers that aren't fractions are called <strong>irrational</strong>. The same proof, with 3 in place of 2, shows √3 is irrational. (Try it: you'll need "if p² is divisible by 3, so is p".)</li>
+<li>Mathematicians build new number systems by adding a missing number like √2 to the fractions. Galois theory studies these systems; see the <a href="summary.html">wrap-up</a>.</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>If √2 were a fraction p/q in lowest terms, then p² = 2q² would force p to be even, then q to be even, so the fraction could be reduced after all. That contradiction proves √2 is not a fraction, and it is the model for every proof by contradiction.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/proofs.js"></script>
+</body>
+</html>

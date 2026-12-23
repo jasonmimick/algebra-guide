@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Division on a prime clock · First proofs (beginner mathematician edition)</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Proofs about numbers · pigeonhole</p>
+<h1>Division on a prime clock</h1>
+<div class="story"><b>Picture this</b>On a 12-hour clock, 9 + 5 = 2 (it wraps round past 12, counting 12 as 0). Multiplication wraps too: 5 × 5 = 25 = 1, because 25 is two full turns plus 1. So on this clock, 5 times 5 is 1, and 5 acts like "1/5". Can you always divide like that? Try the widget.</div>
+<div data-widget="pigeon"></div>
+<p class="small">With n = 12, a = 4 never hits 1. With n = 7 or n = 11, every a from 1 up works. The difference: 7 and 11 are prime.</p>
+
+<div class="claim"><b>Claim</b><p>If p is a prime number and a is not 0 on a clock with p hours, then there is some x with a × x = 1 on that clock.</p></div>
+<p>We'll use one fact about primes that you may have seen: <em>if a prime p divides a product m × k, then p divides m or p divides k</em>. (This is Euclid's lemma; it's proved from the Euclidean algorithm.) "Divides" means "goes in with no remainder", and "equal on the clock" means "the difference is divisible by p".</p>
+<div class="proof"><ol>
+<li>Look at the p − 1 numbers a × 1, a × 2, …, a × (p − 1), each taken on the clock.<span class="why">This is the bottom row of the widget.</span></li>
+<li>None of them is 0. If a × x were 0, p would divide a × x, so p would divide a or x. But a and x are between 1 and p − 1, too small for p to divide.<span class="why">Euclid's lemma.</span></li>
+<li>No two of them are equal. If a × x = a × y on the clock, then p divides a × x − a × y = a × (x − y). p doesn't divide a, so p divides x − y. But x and y are both between 1 and p − 1, so x − y is smaller than p (and bigger than −p), and the only such number p divides is 0. So x = y.<span class="why">Euclid's lemma again.</span></li>
+<li>So we have p − 1 different answers, all from the p − 1 nonzero hours 1, 2, …, p − 1.<span class="why">Steps 2 and 3.</span></li>
+<li>p − 1 different answers in p − 1 slots fill every slot. In particular, one of them is 1: there is an x with a × x = 1.<span class="why">Pigeonhole principle.</span></li>
+</ol></div>
+<p>Notice that this proof never finds x. It shows x must exist by counting. Proofs like this are common, and they're as valid as ones that compute the answer.</p>
+
+<div class="tool"><b>Technique: pigeonhole</b><p>If you put n things into n slots with no two in the same slot, every slot is filled. If you put more than n things into n slots, some slot gets two. Very simple, and very useful.</p></div>
+
+<div data-widget="steps" data-title="Put the proof in order" data-steps="Look at a × 1, a × 2, …, a × (p − 1) on the clock. | None of them is 0, because p doesn't divide a or any of 1 … p − 1. | No two of them are equal, because a × x = a × y would make p divide x − y. | So they are p − 1 different nonzero hours. | There are only p − 1 nonzero hours, so one of the answers is 1."></div>
+
+<div class="meet"><b>Where you'll meet this again</b><ul>
+<li>Because you can divide, a prime clock is a <strong>field</strong>: a number system with +, −, × and ÷, like fractions, but finite. Codes that fix scratched discs and QR codes run on fields like this.</li>
+<li>It's also the first step toward Fermat's little theorem, a<sup>p−1</sup> = 1 on a prime clock, which RSA encryption depends on. You'll prove it at the end of <a href="lagrange.html">Lagrange's theorem</a>.</li>
+<li>For secret codes built on clock arithmetic, see the <a href="../high-school/codes.html">high school edition</a>.</li>
+</ul></div>
+
+<div class="tldr2"><b>In two sentences</b><p>On a clock with a prime number p of hours, multiplying the nonzero hours by any nonzero a gives p − 1 different nonzero answers. With p − 1 answers in p − 1 slots, one of them is 1, so every nonzero a has a "1/a" and you can divide.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/proofs.js"></script>
+</body>
+</html>
