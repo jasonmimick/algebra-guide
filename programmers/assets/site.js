@@ -50,7 +50,8 @@ function buildNav() {
   const main = document.querySelector("main");
   const aside = el("nav", { class: "sidebar" },
     el("a", { class: "brand", href: "index.html" }, "Algebra × CS"),
-    el("div", { class: "tag" }, "Cliff notes on algebra for programmers"));
+    el("div", { class: "tag" }, "Cliff notes on algebra for programmers"),
+    el("a", { class: "item", href: "../index.html", style: "margin-top:0.4rem" }, el("span", {}, "← all editions")));
   PARTS.forEach(([title, items]) => {
     if (title) aside.append(el("div", { class: "part" }, title));
     items.forEach(([href, label, df]) => {

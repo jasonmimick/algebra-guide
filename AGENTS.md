@@ -8,7 +8,7 @@ the repo root: https://jasonmimick.github.io/algebra-guide/
 - `index.html` (root): edition chooser. Uses `college/assets/style.css`.
 - One folder per edition, each with its OWN copy of `assets/`, so changing one
   edition never breaks another:
-  - `textbook/` v1 (Dummit & Foote order; frozen)
+  - `textbook/` v1, "Mathematician version" on the chooser (Dummit & Foote order; frozen)
   - `programmers/` v2 (CS-first cliff notes; frozen)
   - `college/` v3 (sophomore; nav hardcoded in its site.js)
   - `high-school/` v4, `middle-school/` v5, `older-adults/` v6: nav comes
