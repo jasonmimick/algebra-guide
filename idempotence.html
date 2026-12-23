@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idempotence · Algebra × CS</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Combining things</p>
+<h1>Idempotence</h1>
+<p class="lede">An operation is idempotent if doing it twice has the same effect as doing it once. It is the property that makes retries safe, and every database write that can be retried needs it.</p>
+
+<div class="problem"><b>The problem</b>Your service charges a card, and the request times out. Did the charge go through? You can't tell. If you retry and it had gone through, the customer pays twice. If you don't retry and it hadn't, you lose the sale. Queues and webhooks raise the same question: almost all of them guarantee delivery <em>at least once</em>, so duplicates are a normal event, not an error.</div>
+
+<h2>The definition, two ways</h2>
+<div class="def"><span class="term">Idempotent function.</span> f(f(x)) = f(x) for every x. Applying it a second time changes nothing. Examples: <code>abs</code>, <code>sort</code>, <code>trim</code>, <code>lowercase</code>, "set status to paid", "delete row 7".</div>
+<div class="def"><span class="term">Idempotent operation.</span> a · a = a for every a. Combining a thing with itself gives the same thing. Examples: max, min, set union, boolean OR.</div>
+<p>These are the same idea seen from two sides. A database handler turns each message m into a function on the database state, apply<sub>m</sub>. The handler is safe to retry exactly when apply<sub>m</sub> ∘ apply<sub>m</sub> = apply<sub>m</sub>, meaning apply<sub>m</sub> is an idempotent function.</p>
+
+<h2>See it fail, and see it fixed</h2>
+<div data-widget="retry" data-scenario="payments"></div>
+
+<h2>Which writes are idempotent?</h2>
+<table>
+<tr><th>Write</th><th>Idempotent?</th><th>Why</th></tr>
+<tr><td><code>UPDATE … SET status = 'paid'</code></td><td class="yes">yes</td><td>Sets an absolute value</td></tr>
+<tr><td><code>UPDATE … SET balance = balance + 50</code></td><td class="no">no</td><td>A delta: every repeat adds again</td></tr>
+<tr><td><code>DELETE FROM t WHERE id = 7</code></td><td class="yes">yes</td><td>Already gone the second time</td></tr>
+<tr><td><code>INSERT INTO t VALUES (…)</code> with no unique key</td><td class="no">no</td><td>Each repeat adds a row</td></tr>
+<tr><td><code>INSERT … ON CONFLICT (id) DO NOTHING</code></td><td class="yes">yes</td><td>The unique key turns insert into "add to a set"</td></tr>
+<tr><td><code>INSERT … ON CONFLICT (id) DO UPDATE SET x = EXCLUDED.x</code></td><td class="yes">yes</td><td>An upsert of absolute values</td></tr>
+<tr><td><code>CREATE TABLE IF NOT EXISTS</code>, <code>ADD COLUMN IF NOT EXISTS</code></td><td class="yes">yes</td><td>Migrations that can be rerun</td></tr>
+<tr><td><code>ALTER TABLE … ADD COLUMN</code></td><td class="no">no</td><td>Fails the second time</td></tr>
+<tr><td>Send an email or push notification</td><td class="no">no</td><td>A side effect outside the database; needs a "sent" record keyed by message id</td></tr>
+</table>
+
+<h2>HTTP has this built in</h2>
+<p>The HTTP specification (RFC 9110) defines GET, HEAD, PUT, DELETE and OPTIONS as idempotent. POST is not, and PATCH is not required to be. That is why browsers and proxies may retry a GET on their own, but warn before resending a POST form. For POST endpoints that must be retry-safe, such as payments, the common solution is an <strong>Idempotency-Key</strong> header. The client generates a unique key per logical operation. The server stores the key with the result, and returns the stored result when it sees the same key again.</p>
+
+<h2>Five patterns for databases</h2>
+<ol>
+<li><strong>Natural keys and unique constraints.</strong> Give every event a stable id from its source, and let the database reject duplicates (<code>ON CONFLICT DO NOTHING</code>). This is the simplest pattern, and usually the best.</li>
+<li><strong>Idempotency key table.</strong> Record the key and apply the change <em>in the same transaction</em>, and store the response so retries get the same answer. Use this when the change itself is a delta that you can't rewrite.</li>
+<li><strong>Absolute values instead of deltas.</strong> "Set quantity to 3" can be retried; "add 1 to quantity" can't. Where you can, send the new state rather than the change.</li>
+<li><strong>Versions and conditional writes.</strong> <code>WHERE version &lt; :v</code> or compare-and-set. This makes writes idempotent <em>and</em> safe when messages arrive out of order (next section).</li>
+<li><strong>Transactional outbox.</strong> Write the outgoing event into an outbox table in the same transaction as the data change, publish it from there, and have consumers deduplicate by event id. In practice, "exactly once" means at-least-once delivery plus idempotent processing.</li>
+</ol>
+
+<h2>Idempotent is not the same as order-independent</h2>
+<p>"Set status to X" is idempotent, but if "paid" arrives after "shipped", the order ends up in the wrong state. Retries come with reordering. To handle both, the write must be idempotent and also <strong>commutative</strong>, so order doesn't matter, and <strong>associative</strong>, so batching doesn't matter. "Keep the highest version" has all three:</p>
+<div data-widget="retry" data-scenario="status"></div>
+<p>Associative, commutative and idempotent (often shortened to <strong>ACI</strong>) together make a <strong>semilattice</strong>. It is the exact condition for replicas to agree whatever order messages arrive in and however many duplicates they receive. The <a href="sync.html">sync page</a> builds offline-first data types from it. The CALM theorem from database research says the same thing at the level of whole programs: programs that only ever add information (monotone programs) can run consistently without coordination.</p>
+
+<h2>Idempotence outside databases</h2>
+<table>
+<tr><th>Where</th><th>The idempotent operation</th></tr>
+<tr><td>Kubernetes, Terraform, Ansible</td><td>"Make the system match this desired state." Running apply twice does nothing the second time.</td></tr>
+<tr><td>Build tools (make, Bazel)</td><td>Rebuilding an up-to-date target does nothing.</td></tr>
+<tr><td>Caching and memoisation</td><td>Safe only for functions whose repeated calls change nothing: pure functions.</td></tr>
+<tr><td>Data cleaning</td><td>Normalising (trim, lowercase, Unicode NFC) twice gives the same result as once, so pipelines can be rerun.</td></tr>
+<tr><td>Linear algebra</td><td>A projection matrix satisfies P² = P: projecting twice is projecting once.</td></tr>
+<tr><td>Graphs</td><td>Transitive closure of a closure is the same closure.</td></tr>
+</table>
+<p>In algebra terms, an element with a·a = a is an <strong>idempotent</strong>. A semigroup in which every element is idempotent is called a <strong>band</strong>, and a commutative band is a semilattice.</p>
+
+<div class="cheat"><b>Cheat sheet</b><ul>
+<li>Test: would running this handler twice on the same message change anything? If yes, it isn't safe to retry.</li>
+<li>Prefer: unique keys + <code>ON CONFLICT</code>, absolute values over deltas, version checks.</li>
+<li>Deltas you can't avoid: wrap them in an idempotency-key check inside one transaction.</li>
+<li>Duplicates <em>and</em> reordering: you need associative + commutative + idempotent, a semilattice.</li>
+<li>"Exactly once" in practice = at-least-once delivery + idempotent handler.</li>
+</ul></div>
+<div class="tldr2"><b>In two sentences</b><p>An idempotent operation gives the same result whether it runs once or many times, so a system that retries on every timeout stays correct. Make each database write idempotent with unique keys, absolute values or version checks, and duplicate deliveries stop being a source of bugs.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+</body>
+</html>

@@ -3,72 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abstract Algebra · An interactive companion</title>
+<title>Cliff notes on algebra for programmers · Algebra × CS</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <main>
-<p class="chapter-label">Overview</p>
-<h1>Abstract algebra, interactively</h1>
-<p class="lede">A companion to Dummit &amp; Foote's <em>Abstract Algebra</em>. It follows the book's order, from groups through rings, modules and fields to Galois theory. Each page gives short explanations, then working examples you can change, and ends with how the ideas are used in software.</p>
+<div class="hero">
+<p class="chapter-label">Algebra × computer science</p>
+<h1>Cliff notes on algebra for programmers</h1>
+<p class="lede">Abstract algebra asks one question: <strong>what rules does a way of combining things obey, and what does that let you do?</strong> These notes start from programming problems you already have, such as retries, sync, undo, caching, crypto and graph search, and show the algebra that settles each one. Every page has examples you can run.</p>
+</div>
 
-<h2>What abstract algebra studies</h2>
-<p>Algebra in school is about numbers. Abstract algebra asks a different question: <strong>what rules does a way of combining things obey, and what follows from those rules alone?</strong> Many very different systems turn out to obey the same rules:</p>
-<ul>
-<li>adding integers;</li>
-<li>rotating a photo;</li>
-<li>shuffling a list;</li>
-<li>transposing a chord;</li>
-<li>multiplying matrices;</li>
-<li>points on an elliptic curve used for encryption.</li>
-</ul>
-<p>Prove a theorem once from the rules, and it holds for every system that obeys them.</p>
-<p>The subject is organised by <strong>how many rules a structure satisfies</strong>. Fewer rules means more examples but weaker theorems. More rules means fewer examples but stronger theorems.</p>
+<h2>The whole idea in one table</h2>
+<p>If your operation has this property…</p>
+<table class="big-table">
+<tr><th>Property</th><th>The rule</th><th>…then you can</th><th>Where it shows up</th></tr>
+<tr><td>Associative</td><td>(a·b)·c = a·(b·c)</td><td>batch, parallelise, split work across machines</td><td>reduce, map-reduce, GROUP BY, streaming windows</td></tr>
+<tr><td>Identity</td><td>e·a = a</td><td>start from an empty value safely</td><td>initial state, empty batches, default config</td></tr>
+<tr><td>Inverse</td><td>a·a⁻¹ = e</td><td>undo, roll back, diff, subtract a range</td><td>editors, ledgers, migrations, prefix sums</td></tr>
+<tr><td>Commutative</td><td>a·b = b·a</td><td>apply updates in any order</td><td>sync between devices, distributed counters</td></tr>
+<tr><td>Idempotent</td><td>a·a = a, f(f(x)) = f(x)</td><td>retry without fear, ignore duplicates</td><td>databases, webhooks, queues, PUT, infrastructure as code</td></tr>
+<tr><td>Distributive</td><td>a⊗(b⊕c) = a⊗b ⊕ a⊗c</td><td>reuse one algorithm for many problems</td><td>shortest paths, reachability, parsing, Viterbi</td></tr>
+</table>
+<p>Name the properties, and you know which tricks are safe to use.</p>
 
-<pre><code>                  Category theory  (objects + arrows that compose)
-                 /                                         \
-     one object, arrows compose                  many objects
-                |                                           |
-   Magma → Semigroup → Monoid → Group → Abelian group   Groupoid, Preorder
-                                   |           |
-                       group actions,     modules over a ring,
-                       Sylow, Galois      vector spaces over a field
-                                               |
-   Semiring → Ring → Commutative ring → Integral domain → Field
-                                     UFD ⊃ PID ⊃ Euclidean domain
-</code></pre>
-
-<h2>The parts</h2>
+<h2>The notes</h2>
 <div class="grid-cards">
-<a class="card" href="00-monoid-vs-group.html"><b>Start here</b><span>Monoid vs group, and the ladder of one-operation structures. No background needed.</span></a>
-<a class="card" href="10-groups.html"><b>Part I · Groups</b><span>D&amp;F ch. 1–6. Examples, subgroups, quotients, actions, Sylow, classification.</span></a>
-<a class="card" href="20-rings.html"><b>Part II · Rings</b><span>D&amp;F ch. 7–9. Ideals, quotient rings, Euclidean domains, PIDs, UFDs, polynomials.</span></a>
-<a class="card" href="30-modules.html"><b>Part III · Modules</b><span>D&amp;F ch. 10–12. Vector spaces generalised, and the one theorem that gives both abelian group classification and Jordan form.</span></a>
-<a class="card" href="40-fields.html"><b>Part IV · Fields</b><span>D&amp;F ch. 13–14. Extensions, finite fields, ruler-and-compass impossibilities, Galois theory, the quintic.</span></a>
-<a class="card" href="50-beyond.html"><b>Further</b><span>D&amp;F ch. 15–19 and Appendix II. Commutative algebra, homological algebra, representations, categories.</span></a>
-<a class="card" href="70-applications.html"><b>Applications</b><span>Data sync, retries, data-format conversion, cryptography, error correction, photo deduplication, music.</span></a>
-<a class="card" href="90-two-sentences.html"><b>The end: two sentences each</b><span>Every part of the subject explained in two plain sentences, ending with Galois theory.</span></a>
-<a class="card" href="80-reading.html"><b>Reading list</b><span>Books and free resources, by level, plus a glossary.</span></a>
+<a class="card" href="monoids.html"><b>Monoid vs group</b><span>Why reduce works, and why you can subtract a sum but not a max.</span></a>
+<a class="card" href="idempotence.html"><b>Idempotence</b><span>Retries, webhooks, upserts, PUT vs POST. The property every database handler needs.</span></a>
+<a class="card" href="ladder.html"><b>The property ladder</b><span>Magma → semigroup → monoid → group, and a tester for your own operations.</span></a>
+<a class="card" href="sync.html"><b>Sync without coordination</b><span>Semilattices and CRDTs: how offline devices merge and always agree.</span></a>
+<a class="card" href="groups.html"><b>Groups</b><span>Undo and symmetry. Cayley tables, shuffles, the 8 symmetries of a square.</span></a>
+<a class="card" href="quotients.html"><b>Quotients</b><span>Mod, hashing, and "treat these as the same": equivalence classes done properly.</span></a>
+<a class="card" href="invariants.html"><b>Actions and invariants</b><span>Canonical forms, rotation-proof dedup, counting things up to symmetry.</span></a>
+<a class="card" href="modular.html"><b>Modular arithmetic</b><span>The algebra under RSA, Diffie–Hellman and hash rings.</span></a>
+<a class="card" href="semirings.html"><b>Semirings</b><span>One matrix algorithm solves shortest paths, bandwidth, reachability and route counting.</span></a>
+<a class="card" href="finite-fields.html"><b>Finite fields</b><span>Arithmetic on bytes: AES, QR codes, RAID-6, CRC.</span></a>
+<a class="card" href="galois.html"><b>Galois theory</b><span>Why there's no formula for degree 5, in one page.</span></a>
+<a class="card" href="categories.html"><b>Categories</b><span>Composition as the main idea. Functors are map() done right.</span></a>
+<a class="card" href="cheatsheet.html"><b>Cheat sheet</b><span>Everything in two sentences each, plus what to read next.</span></a>
 </div>
 
-<h2>How to use this with Dummit &amp; Foote</h2>
-<ul>
-<li>Each page starts with the D&amp;F chapters it covers, and the sidebar shows them too. Read the page first for the idea and the pictures, then read the chapter for the proofs and exercises.</li>
-<li>The widgets compute everything from scratch in your browser: subgroup lattices, cosets, quotient tables, conjugacy classes, Sylow counts, finite-field tables. Try a widget whenever a definition feels abstract.</li>
-<li>This site has its own explanations and examples. It does not reproduce text or exercises from the book.</li>
-</ul>
-
-<div class="callout warn">
-<p><strong>Notation differences worth knowing before you start:</strong></p>
-<ul>
-<li>D&amp;F write the symmetries of a regular n-gon as <strong>D<sub>2n</sub></strong> (by the number of elements). So the square's group is D<sub>8</sub> in the book; here it is called <strong>D4</strong>, the other common convention.</li>
-<li>D&amp;F compose permutations right to left, like functions: στ means "do τ first". The widgets here read <strong>a·b as "do a, then b"</strong>, because that matches how you click buttons. The theorems don't depend on this; individual table entries can come out swapped.</li>
-<li>Z<sub>n</sub> here is the book's ℤ/nℤ.</li>
-</ul>
-</div>
+<p class="small">Version 2. The earlier textbook-style edition is kept at <a href="v1/index.html">/v1/</a>.</p>
 </main>
-<footer>An interactive companion to abstract algebra. Content and widgets are original; book references are to Dummit &amp; Foote, <em>Abstract Algebra</em>, 3rd edition (Wiley, 2004).</footer>
 <script src="assets/site.js"></script>
 <script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
 </body>
 </html>

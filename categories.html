@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Categories · Algebra × CS</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Zoom out</p>
+<h1>Categories: composition as the main idea</h1>
+<p class="lede">Everything earlier looked inside one structure. Category theory looks at the arrows between things and how they compose, and it describes functions, types, pipelines and data conversions with the same few rules.</p>
+
+<div class="problem"><b>The problem</b>You have a chain of data conversions, partner format → standard → internal model → report, and middleware, parsers and transforms stacked on top of each other. You want to know which chains are valid, which ones can be reversed, and which refactorings (such as fusing two passes into one) are safe.</div>
+
+<h2>The definition</h2>
+<div class="def"><span class="term">Category.</span> Objects, and arrows between them. Arrows A → B and B → C compose into A → C. Composition is associative, and every object has an identity arrow that changes nothing.</div>
+<p>Compared with a monoid, only two things change. Arrows only compose when the end of one matches the start of the next, the same way function types must line up. And nothing has to be invertible.</p>
+<div data-widget="category"></div>
+
+<h2>Earlier structures are special cases</h2>
+<table>
+<tr><th>Category shape</th><th>Same thing as</th><th>Programming example</th></tr>
+<tr><td>One object</td><td>A <strong>monoid</strong></td><td>Functions from a type to itself, composed</td></tr>
+<tr><td>One object, all arrows invertible</td><td>A <strong>group</strong></td><td>Undoable edits on a document</td></tr>
+<tr><td>All arrows invertible</td><td>A <strong>groupoid</strong></td><td>Data formats with lossless converters between them</td></tr>
+<tr><td>At most one arrow between two objects</td><td>A <strong>preorder</strong></td><td>Subtyping, role hierarchies, "depends on"</td></tr>
+<tr><td>Types and functions</td><td>The category of a programming language (roughly)</td><td>Any typed codebase</td></tr>
+</table>
+
+<h2>Functors: map() done right</h2>
+<p>A <strong>functor</strong> maps objects to objects and arrows to arrows, preserving identity and composition. In code, a generic container with a <code>map</code> method is a functor when:</p>
+<pre><code>xs.map(x => x)            ==  xs                       // identity
+xs.map(f).map(g)          ==  xs.map(x => g(f(x)))     // composition</code></pre>
+<p>Lists, optionals, promises, result types and parsers all satisfy these. The second law is what makes <strong>map fusion</strong> safe: compilers and query engines combine two passes into one. If your type's map violates it, that optimisation changes behaviour.</p>
+
+<h2>Monads, briefly</h2>
+<p>A monad adds two things to a functor: a way to wrap a plain value (<code>of</code> / <code>return</code>), and a way to flatten one level of nesting (<code>flatMap</code> / <code>bind</code> / <code>then</code>). The rules it must obey are the monoid rules: associativity and identity, applied to chaining steps that each produce a wrapped result. Promises chained with <code>then</code>, optional chaining <code>?.</code> and list comprehensions are all monads. This is the precise meaning of the phrase "a monad is a monoid in the category of endofunctors".</p>
+
+<h2>Testing data conversions as arrows</h2>
+<p>If a converter and its reverse form a pair of inverse arrows, there's an equation you can test on random inputs. If a converter preserves structure (a functor or homomorphism), there's a second one:</p>
+<pre><code>from hypothesis import given
+@given(partner_records())
+def test_round_trip(rec):                       # g ∘ f = id
+    assert from_standard(to_standard(rec)) == rec
+
+@given(partner_records(), partner_records())
+def test_preserves_merge(a, b):                  # f(a · b) = f(a) · f(b)
+    assert to_standard(merge(a, b)) == merge_std(to_standard(a), to_standard(b))</code></pre>
+<p>Pairs that fail the first test are where data is lost. Failing the second means converting and merging don't commute, so results depend on which happens first.</p>
+
+<h2>Universal properties: defining things by how they connect</h2>
+<p>Category theory defines constructions by their relationships instead of their contents. A <strong>product</strong> A × B (a tuple or struct) is the type with two projections, such that any pair of functions into A and B combines into exactly one function into A × B. A <strong>sum</strong> A + B (a tagged union or enum) is the reverse. Those two definitions are why structs and enums are the two basic ways to build data types in most languages.</p>
+
+<div class="cheat"><b>Cheat sheet</b><ul>
+<li>Category = things + composable arrows + identities. A monoid is a one-object category.</li>
+<li>Functor laws: map(id) = id, map(g∘f) = map(g)∘map(f). The second makes map fusion safe.</li>
+<li>Monad = a functor plus wrap and flatten, obeying monoid rules for chaining.</li>
+<li>Converters as arrows give testable equations: round-trip (g∘f = id) and preservation (f(a·b) = f(a)·f(b)).</li>
+</ul></div>
+<div class="tldr2"><b>In two sentences</b><p>A category is a collection of things with arrows between them that can be chained, and it treats composition, not contents, as the thing to study. Functions, types, pipelines and data converters all fit this description, so its laws give you tests and safe refactorings for all of them at once.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+</body>
+</html>

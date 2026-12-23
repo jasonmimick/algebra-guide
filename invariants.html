@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actions and invariants · Algebra × CS</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Symmetry</p>
+<h1>Actions and invariants: dedup, canonical forms, counting</h1>
+<p class="lede">A group <em>acts</em> on data when its moves transform the data: rotations act on images, transpositions act on melodies, relabelling acts on graphs. Two items are "the same up to symmetry" when some move turns one into the other, and an <strong>invariant</strong> is a fingerprint that every move leaves unchanged.</p>
+
+<div class="problem"><b>The problem</b>Your photo archive has the same picture scanned upright, sideways and mirrored. Your music app should recognise a tune hummed in any key. Your database should treat two molecule or graph descriptions as equal when they differ only in how the atoms or nodes are numbered. Each time, you need a fingerprint that ignores the symmetry and nothing else.</div>
+
+<h2>Orbits and stabilizers</h2>
+<ul>
+<li>The <strong>orbit</strong> of an item is every version the group can produce from it: all 8 orientations of a photo, or all 12 transpositions of a melody. "Same up to symmetry" means "in the same orbit".</li>
+<li>The <strong>stabilizer</strong> is the set of moves that leave the item unchanged. A photo of a plain square has a large stabilizer; a typical photo has only the identity.</li>
+<li><strong>Orbit size × stabilizer size = group size.</strong> A photo with no symmetry has 8 distinct orientations. A photo that looks the same rotated 180° has only 4.</li>
+</ul>
+
+<h2>Canonical forms: the standard way to build an invariant</h2>
+<p>Compute every version in the orbit, and keep the smallest one under some fixed ordering. Every member of the orbit produces the same minimum, so the minimum is an invariant. Different orbits produce different minimums, so it's a complete invariant.</p>
+<pre><code>from PIL import Image, ImageOps
+import imagehash
+
+def orbit(img):                          # the 8 symmetries of a square
+    for k in range(4):
+        r = img.rotate(90 * k, expand=True)
+        yield r
+        yield ImageOps.mirror(r)
+
+def canonical_hash(path):                # same value for all 8 orientations
+    return min(str(imagehash.phash(v)) for v in orbit(Image.open(path)))</code></pre>
+<p>The same recipe works elsewhere:</p>
+<table>
+<tr><th>Data</th><th>Group acting</th><th>Invariant</th></tr>
+<tr><td>Images</td><td>8 rotations and flips</td><td>Minimum perceptual hash over the orbit</td></tr>
+<tr><td>Melodies</td><td>Transposition (Z<sub>12</sub>)</td><td>The sequence of intervals between notes, the basis of query-by-humming</td></tr>
+<tr><td>Strings up to rotation (circular DNA, necklaces)</td><td>Cyclic shifts</td><td>Lexicographically smallest rotation (Booth's algorithm finds it in linear time)</td></tr>
+<tr><td>Graphs and molecules</td><td>Relabelling nodes (S<sub>n</sub>)</td><td>Canonical labelling (nauty; canonical SMILES in chemistry)</td></tr>
+<tr><td>Sets of keys in JSON</td><td>Reordering keys</td><td>Sort the keys before hashing (canonical JSON)</td></tr>
+<tr><td>Anagrams</td><td>Reordering letters</td><td>The sorted letters</td></tr>
+</table>
+
+<h2>Transposition and inversion of chords</h2>
+<p>Pitch classes form Z<sub>12</sub>. Transposition adds a constant, and inversion negates. Together they form a group of 24 moves. A chord's orbit under transposition alone is "the same chord type in every key".</p>
+<div data-widget="chord"></div>
+
+<h2>Counting up to symmetry: Burnside's lemma</h2>
+<p>How many genuinely different designs, puzzle states or quiz outcomes are there, if versions that differ by a symmetry count as one? Listing them all and deduplicating gets expensive quickly. Burnside's lemma gives the count directly: <strong>the number of orbits equals the average number of items each move leaves unchanged.</strong></p>
+<div data-widget="burnside"></div>
+
+<h2>Conjugacy: elements that look the same from inside</h2>
+<p>A group also acts on itself by conjugation, x ↦ g·x·g⁻¹: "change coordinates, do x, change back". The orbits are <strong>conjugacy classes</strong>. In the shuffle group S<sub>n</sub>, two shuffles are conjugate exactly when they have the same cycle shape, the same move with the items relabelled. In 3D graphics, conjugation is the familiar "translate to the origin, rotate, translate back".</p>
+<div data-widget="classes" data-group="S4"></div>
+
+<div class="cheat"><b>Cheat sheet</b><ul>
+<li>"Same up to symmetry" = same orbit. Orbit size × stabilizer size = group size.</li>
+<li>Canonical form = minimum over the orbit, a complete invariant. Use it as the dedup key.</li>
+<li>Count distinct things up to symmetry with Burnside: average the fixed points.</li>
+<li>Conjugation g·x·g⁻¹ = do x in another coordinate system.</li>
+</ul></div>
+<div class="tldr2"><b>In two sentences</b><p>When a group of moves acts on your data, items that one move turns into another are the same up to symmetry, and together they form an orbit. Pick one standard member per orbit, such as the smallest, and you have a fingerprint that ignores exactly the symmetry you chose: rotated photos, transposed songs or relabelled graphs.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+</body>
+</html>

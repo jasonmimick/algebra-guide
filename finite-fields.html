@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finite fields · Algebra × CS</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Two operations</p>
+<h1>Finite fields: arithmetic on bytes</h1>
+<p class="lede">A field is a set where you can add, subtract, multiply and divide by anything except zero. There is exactly one field for each prime power size, including 256, the number of possible bytes, so a byte can be treated as a number you can divide by.</p>
+
+<div class="problem"><b>The problem</b>You want to recover data when part of it is lost: a scratched disc, a QR code with a logo over it, two dead disks in a RAID array. You also want a cipher whose byte-mixing step can be inverted exactly. Both need byte arithmetic in which division always works, which ordinary integer arithmetic mod 256 doesn't allow (2 has no inverse mod 256).</div>
+
+<h2>Which sizes exist</h2>
+<p>There is a finite field with q elements exactly when q is a prime power: 2, 3, 4, 5, 7, 8, 9, 11, 13, 16, … but not 6, 10, 12 or 15. For each such q the field is unique up to renaming, and it is written GF(q) (for Galois field). For a prime p, GF(p) is just arithmetic mod p. For p<sup>k</sup> with k &gt; 1 it is <em>not</em> arithmetic mod p<sup>k</sup>. It is built from polynomials:</p>
+<div data-widget="gf" data-q="8"></div>
+<p>The recipe for GF(2<sup>k</sup>):</p>
+<ul>
+<li>An element is k bits, read as the coefficients of a polynomial.</li>
+<li>Addition is XOR.</li>
+<li>Multiplication is polynomial multiplication without carries, then the remainder after dividing by a fixed irreducible polynomial of degree k.</li>
+</ul>
+<p>In code:</p>
+<pre><code>def gf256_mul(a, b, poly=0x11B):     # AES modulus x⁸ + x⁴ + x³ + x + 1
+    r = 0
+    while b:
+        if b &amp; 1: r ^= a             # add (XOR) the current multiple
+        b >>= 1
+        a <<= 1
+        if a &amp; 0x100: a ^= poly      # reduce when degree reaches 8
+    return r</code></pre>
+
+<h2>Where it's used</h2>
+<table>
+<tr><th>System</th><th>Field</th><th>What the field does</th></tr>
+<tr><td>AES</td><td>GF(2⁸)</td><td>The S-box uses inversion in the field; MixColumns is a matrix multiply over the field, and it can be undone because the matrix is invertible</td></tr>
+<tr><td>Reed–Solomon (QR codes, CDs/DVDs, deep-space links, RAID-6)</td><td>GF(2⁸)</td><td>Data becomes a polynomial; extra evaluations let any k of n symbols rebuild it</td></tr>
+<tr><td>CRC checksums</td><td>polynomials over GF(2)</td><td>The checksum is a polynomial remainder; it detects every burst error shorter than its length</td></tr>
+<tr><td>AES-GCM authentication</td><td>GF(2¹²⁸)</td><td>The authentication tag is a polynomial evaluated at a secret key</td></tr>
+<tr><td>Elliptic-curve crypto</td><td>GF(p), p ≈ 2²⁵⁶</td><td>The curve's coordinates live in the field</td></tr>
+<tr><td>Erasure coding in object storage</td><td>GF(2⁸) or GF(2¹⁶)</td><td>Store k data and m parity shards; any m shards can be lost</td></tr>
+<tr><td>Zero-knowledge proof systems</td><td>large prime fields</td><td>Computations are encoded as polynomials over a field</td></tr>
+</table>
+
+<h2>Why polynomials make error correction work</h2>
+<p>A polynomial of degree less than k is fixed by its values at any k points. Encode k data symbols as such a polynomial and send n &gt; k of its values. Any k that arrive intact rebuild the polynomial, and with it the data. Division is needed to solve for the coefficients, which is why the arithmetic must be a field.</p>
+<p>The multiplicative group of every finite field is cyclic. In the widget, powers of x run through every nonzero element. Implementations use this to multiply with two table lookups: log(a) + log(b), then an antilog.</p>
+
+<div class="cheat"><b>Cheat sheet</b><ul>
+<li>Finite fields exist exactly for prime power sizes; GF(2⁸) makes bytes divisible.</li>
+<li>In GF(2<sup>k</sup>): add = XOR; multiply = carry-less multiply, then reduce by an irreducible polynomial.</li>
+<li>Error correction relies on k points fixing a polynomial of degree &lt; k.</li>
+<li>The nonzero elements form a cyclic group, so log/antilog tables make multiplication fast.</li>
+</ul></div>
+<div class="tldr2"><b>In two sentences</b><p>A finite field is a finite set of numbers where adding, subtracting, multiplying and dividing all work, and one exists for every prime-power size, including 256. Treating bytes as elements of that field is what lets AES undo its mixing step exactly and lets QR codes and RAID rebuild missing data.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+</body>
+</html>

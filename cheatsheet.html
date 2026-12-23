@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · Algebra × CS</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Zoom out</p>
+<h1>Cheat sheet: everything in two sentences each</h1>
+<p class="lede">What you'd say if someone asked you to explain it between floors of an elevator.</p>
+
+<div class="tldr"><h3><a href="monoids.html">Monoid vs group</a></h3>
+<p>A monoid is any way of combining things where grouping doesn't matter and there's an empty value, so work can be split and recombined. A group is a monoid where every step can be undone, which lets you also subtract, roll back and compute differences.</p></div>
+
+<div class="tldr"><h3><a href="idempotence.html">Idempotence</a></h3>
+<p>An idempotent operation gives the same result whether it runs once or many times, so a system that retries on every timeout stays correct. Make each database write idempotent with unique keys, absolute values or version checks, and duplicate deliveries stop being a source of bugs.</p></div>
+
+<div class="tldr"><h3><a href="ladder.html">The property ladder</a></h3>
+<p>Algebraic structures are named after the rules they obey, and each rule makes a specific optimisation safe: batching, empty values, undo, reordering or retrying. Before you trust a merge or reduce function, check which rules it obeys; the name tells you what you can do with it.</p></div>
+
+<div class="tldr"><h3><a href="sync.html">Sync without coordination</a></h3>
+<p>Devices that sync in any order, with repeats, end up agreeing exactly when their merge rule is associative, commutative and idempotent, which mathematicians call a semilattice. CRDTs are data structures designed so that every merge has those three properties.</p></div>
+
+<div class="tldr"><h3><a href="groups.html">Groups</a></h3>
+<p>A group is a set of moves you can combine and undo, like the 8 ways to turn and flip a square onto itself. Because every sequence of moves collapses to a single move, you can store, compare and undo net effects instead of whole histories.</p></div>
+
+<div class="tldr"><h3><a href="quotients.html">Quotients</a></h3>
+<p>A quotient treats certain things as equal and keeps one representative per class, the way clock arithmetic keeps only the remainder mod 12. It works only when the operation gives the same answer whichever representative you pick, which is how you know computing on buckets, hashes or remainders is safe.</p></div>
+
+<div class="tldr"><h3><a href="invariants.html">Actions and invariants</a></h3>
+<p>When a group of moves acts on your data, items that one move turns into another are the same up to symmetry and form an orbit. Pick one standard member per orbit, such as the smallest, and you have a fingerprint that ignores exactly the symmetry you chose.</p></div>
+
+<div class="tldr"><h3><a href="modular.html">Modular arithmetic</a></h3>
+<p>Arithmetic mod n lets you add, subtract and multiply in a finite world, and divide by any number that shares no factor with n. Raising to a power there is fast but undoing it is infeasible for large numbers, and key exchange, RSA and signatures are built on that asymmetry.</p></div>
+
+<div class="tldr"><h3><a href="semirings.html">Semirings</a></h3>
+<p>A semiring is a pair of operations, one for choosing between alternatives and one for chaining steps, where chaining distributes over choosing. Any such pair plugs into the same matrix algorithm, so one implementation computes shortest paths, bandwidth, reachability and route counts.</p></div>
+
+<div class="tldr"><h3><a href="finite-fields.html">Finite fields</a></h3>
+<p>A finite field is a finite set of numbers where adding, subtracting, multiplying and dividing all work, and one exists for every prime-power size, including 256. Treating bytes as elements of that field lets AES undo its mixing exactly and lets QR codes and RAID rebuild missing data.</p></div>
+
+<div class="tldr"><h3><a href="categories.html">Categories</a></h3>
+<p>A category is a collection of things with arrows between them that can be chained, and it treats composition, not contents, as the thing to study. Functions, types, pipelines and data converters all fit, so its laws give tests and safe refactorings for all of them at once.</p></div>
+
+<div class="tldr2" style="margin-top:2.5rem"><b>Galois theory, in two sentences</b><p>The roots of a polynomial can be shuffled in certain ways without breaking any equation they satisfy, and those allowed shuffles form a group. Everything about the roots, including whether a formula using only +, −, ×, ÷ and square, cube or higher roots can find them, can be read off from that group: that is why such formulas exist for degree 4 and cannot exist for degree 5.</p></div>
+
+<h2>What to read next</h2>
+<table>
+<tr><th>If you want…</th><th>Read</th></tr>
+<tr><td>Group theory with pictures</td><td>Nathan Carter, <em>Visual Group Theory</em>, with the free <a href="https://nathancarter.github.io/group-explorer/">Group Explorer</a> software</td></tr>
+<tr><td>Algebra for programmers</td><td>Alexander Stepanov and Daniel Rose, <em>From Mathematics to Generic Programming</em></td></tr>
+<tr><td>Category theory for programmers</td><td>Bartosz Milewski, <em>Category Theory for Programmers</em> (free, <a href="https://github.com/hmemcpy/milewski-ctfp-pdf">PDF on GitHub</a>)</td></tr>
+<tr><td>CRDTs from the source</td><td>Shapiro, Preguiça, Baquero, Zawirski, "Conflict-free Replicated Data Types" (2011)</td></tr>
+<tr><td>Coordination-free systems</td><td>Hellerstein and Alvaro, "Keeping CALM: When Distributed Consistency Is Easy" (CACM, 2020)</td></tr>
+<tr><td>Semirings and graph algorithms</td><td>Kepner and Gilbert (eds.), <em>Graph Algorithms in the Language of Linear Algebra</em>; the GraphBLAS project</td></tr>
+<tr><td>Crypto and finite fields for engineers</td><td>Paar and Pelzl, <em>Understanding Cryptography</em></td></tr>
+<tr><td>A full textbook</td><td>Dummit and Foote, <em>Abstract Algebra</em>; the <a href="v1/index.html">v1 edition</a> of this site follows its order</td></tr>
+</table>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+</body>
+</html>

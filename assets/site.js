@@ -1,41 +1,31 @@
 // Shared navigation and interactive widgets. No dependencies.
 // Each widget initialises only if its container element is on the page.
 
-// [href, label, Dummit & Foote reference]
+// [href, label, short tag]
 const PARTS = [
-  ["Start here", [
-    ["index.html", "Overview", ""],
-    ["00-monoid-vs-group.html", "Monoid vs group", "ch. 0–1"],
-    ["01-the-ladder.html", "The one-operation ladder", ""],
+  ["", [
+    ["index.html", "Start here", ""],
   ]],
-  ["Part I · Groups", [
-    ["10-groups.html", "Groups and examples", "ch. 1"],
-    ["11-subgroups.html", "Subgroups and generators", "ch. 2"],
-    ["12-quotients.html", "Cosets, quotients, isomorphisms", "ch. 3"],
-    ["13-actions.html", "Group actions and Sylow", "ch. 4"],
-    ["14-products.html", "Products and classification", "ch. 5–6"],
+  ["Combining things", [
+    ["monoids.html", "Monoid vs group", "fold, undo"],
+    ["idempotence.html", "Idempotence", "retries, databases"],
+    ["ladder.html", "The property ladder", "what each rule buys"],
+    ["sync.html", "Sync without coordination", "CRDTs"],
   ]],
-  ["Part II · Rings", [
-    ["20-rings.html", "Rings, ideals, quotients", "ch. 7"],
-    ["21-domains.html", "Euclidean, PID, UFD, polynomials", "ch. 8–9"],
+  ["Symmetry", [
+    ["groups.html", "Groups", "undo, symmetry"],
+    ["quotients.html", "Quotients", "mod, hashing"],
+    ["invariants.html", "Actions and invariants", "dedup, counting"],
   ]],
-  ["Part III · Linear algebra", [
-    ["30-modules.html", "Modules and vector spaces", "ch. 10–12"],
+  ["Two operations", [
+    ["modular.html", "Modular arithmetic", "crypto"],
+    ["semirings.html", "Semirings", "one algorithm, many graphs"],
+    ["finite-fields.html", "Finite fields", "AES, QR codes, CRC"],
+    ["galois.html", "Galois theory", "the famous one"],
   ]],
-  ["Part IV · Fields", [
-    ["40-fields.html", "Field extensions, finite fields", "ch. 13"],
-    ["41-galois.html", "Galois theory", "ch. 14"],
-  ]],
-  ["Further", [
-    ["50-beyond.html", "Commutative algebra to representations", "ch. 15–19"],
-    ["60-categories.html", "Categories and functors", "App. II"],
-  ]],
-  ["Use it", [
-    ["70-applications.html", "Applications in software", ""],
-    ["80-reading.html", "Reading list and glossary", ""],
-  ]],
-  ["The end", [
-    ["90-two-sentences.html", "Everything in two sentences", ""],
+  ["Zoom out", [
+    ["categories.html", "Categories", "composition"],
+    ["cheatsheet.html", "Cheat sheet", "all of it, 2 sentences each"],
   ]],
 ];
 const CHAPTERS = PARTS.flatMap(([, items]) => items);
@@ -59,10 +49,10 @@ function buildNav() {
   const here = location.pathname.split("/").pop() || "index.html";
   const main = document.querySelector("main");
   const aside = el("nav", { class: "sidebar" },
-    el("a", { class: "brand", href: "index.html" }, "Abstract Algebra"),
-    el("div", { class: "tag" }, "An interactive companion, following Dummit & Foote"));
+    el("a", { class: "brand", href: "index.html" }, "Algebra × CS"),
+    el("div", { class: "tag" }, "Cliff notes on algebra for programmers"));
   PARTS.forEach(([title, items]) => {
-    aside.append(el("div", { class: "part" }, title));
+    if (title) aside.append(el("div", { class: "part" }, title));
     items.forEach(([href, label, df]) => {
       const a = el("a", { class: "item" + (href === here ? " current" : ""), href }, el("span", {}, label), el("span", { class: "df" }, df));
       aside.append(a);
@@ -626,7 +616,7 @@ document.addEventListener("DOMContentLoaded", () => {
   buildNav();
   const inits = { tester: initTester, square: initSquare, prefix: initPrefix, generators: initGenerators,
     field: initField, category: initCategory, chord: initChord, burnside: initBurnside,
-    ...(window.EXTRA_WIDGETS || {}) };
+    ...(window.EXTRA_WIDGETS || {}), ...(window.CS_WIDGETS || {}) };
   document.querySelectorAll("[data-widget]").forEach((box) => {
     box.classList.add("widget");
     inits[box.dataset.widget](box);

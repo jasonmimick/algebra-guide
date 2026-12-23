@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monoid vs group · Algebra × CS</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Combining things</p>
+<h1>Monoid vs group</h1>
+<p class="lede">Both are a set of things plus a way to combine them. The one difference is whether everything can be undone, and that difference decides what you can compute.</p>
+
+<div class="problem"><b>The problem</b>You want to aggregate a billion rows across 50 machines, keep a sliding-window metric up to date, or support undo. Which of these can you do with a given operation, and which will give wrong answers?</div>
+
+<h2>The definitions</h2>
+<table>
+<tr><th>Rule</th><th>Meaning</th><th>Monoid</th><th>Group</th></tr>
+<tr><td><strong>Closure</strong></td><td>a·b is again a thing of the same kind</td><td class="yes">yes</td><td class="yes">yes</td></tr>
+<tr><td><strong>Associativity</strong></td><td>(a·b)·c = a·(b·c): grouping doesn't matter</td><td class="yes">yes</td><td class="yes">yes</td></tr>
+<tr><td><strong>Identity</strong></td><td>there's an e with e·a = a·e = a: a "do nothing" value</td><td class="yes">yes</td><td class="yes">yes</td></tr>
+<tr><td><strong>Inverses</strong></td><td>every a has an a⁻¹ with a·a⁻¹ = e: an undo</td><td class="no">no</td><td class="yes">yes</td></tr>
+</table>
+
+<div class="flex2">
+<div style="flex:1;min-width:260px">
+<h3>Monoids (no undo)</h3>
+<ul>
+<li>String concatenation, with <code>""</code>. You can't un-append.</li>
+<li><code>max</code>, with −∞. Once max(3, 7) = 7, the 3 is gone.</li>
+<li>List append, set union, merging config dictionaries.</li>
+<li>Function composition, middleware chains, policy pipelines.</li>
+<li>Append-only logs.</li>
+</ul>
+</div>
+<div style="flex:1;min-width:260px">
+<h3>Groups (everything has an undo)</h3>
+<ul>
+<li>Integers under +. The undo of +5 is −5.</li>
+<li>Rotating an image. The undo of 90° is 270°.</li>
+<li>Shuffling a list. Every shuffle has an un-shuffle.</li>
+<li>XOR. Every value undoes itself, which is why XOR swap and RAID parity work.</li>
+<li>Invertible matrices, such as 3D rotations in a game engine.</li>
+</ul>
+</div>
+</div>
+
+<h2>What a monoid gives you: split and combine</h2>
+<p>Associativity means you can cut a list anywhere, reduce each piece separately, and combine the partial results. The identity is the value for an empty piece. That's all a parallel reduce needs:</p>
+<pre><code>from functools import reduce
+# works for ANY monoid (op, identity): sum, max, concat, set union, dict merge...
+def parallel_reduce(chunks, op, identity):
+    partials = [reduce(op, chunk, identity) for chunk in chunks]   # run these on 50 machines
+    return reduce(op, partials, identity)</code></pre>
+<p>Averages are not a monoid as they stand: avg(avg(a, b), c) ≠ avg(a, avg(b, c)). The fix is to carry the pair (sum, count), which <em>is</em> a monoid, and divide at the end. This trick is how distributed databases compute AVG, variance and percentile sketches.</p>
+
+<h2>What a group adds: subtraction</h2>
+<p>With inverses you can remove something you already combined:</p>
+<ul>
+<li>undo and roll back;</li>
+<li>diff and patch;</li>
+<li>a sliding window that subtracts the value leaving it instead of recomputing;</li>
+<li>a running total that answers any range query as total[j] − total[i−1].</li>
+</ul>
+<p>Try it with a sum (a group) and a max (a monoid):</p>
+<div data-widget="prefix"></div>
+
+<h2>Check examples yourself</h2>
+<p>The tester fills in the full table of an operation and checks every rule by brute force.</p>
+<div data-widget="tester" data-structures="max,or,xor,zadd,zmul,d4" data-start="max" data-title="Monoid or group?"></div>
+
+<div class="callout"><p><strong>How to read a table:</strong> in a group, every row contains each element exactly once, so no information is lost. In a monoid, some row repeats a value. In the max table, for example, every row past a certain point is the same number. That repetition is where information is lost.</p></div>
+
+<p>There is one more property that the max table shows: max(a, a) = a. Combining something with itself changes nothing. That property is <strong>idempotence</strong>, and it's what makes database retries safe. It has its own page next.</p>
+
+<div class="cheat"><b>Cheat sheet</b><ul>
+<li>Associative + identity = monoid: you can parallelise, batch and cache partial results.</li>
+<li>Add inverses = group: you can also undo, diff and subtract ranges.</li>
+<li>Not associative, like average? Carry more state, such as (sum, count), until it is.</li>
+</ul></div>
+<div class="tldr2"><b>In two sentences</b><p>A monoid is any way of combining things where grouping doesn't matter and there's an empty value, so work can be split and recombined. A group is a monoid where every step can be undone, which lets you also subtract, roll back and compute differences.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+</body>
+</html>

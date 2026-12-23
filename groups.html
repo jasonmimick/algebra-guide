@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groups · Algebra × CS</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Symmetry</p>
+<h1>Groups: undo and symmetry</h1>
+<p class="lede">A group is a set of actions in which every action can be undone. The most common examples are symmetries: the moves that leave something looking the same.</p>
+
+<div class="problem"><b>The problem</b>You need undo for a sequence of edits, a way to combine image transforms, or to know whether two sequences of moves (on a Rubik's cube, a shuffled list, a 3D camera) end in the same position, without simulating every one.</div>
+
+<h2>The rules</h2>
+<p>Closure, associativity, identity and inverses. That's all (see <a href="monoids.html">monoid vs group</a>). A few facts follow immediately and are useful in code:</p>
+<ul>
+<li><strong>Undo in reverse order:</strong> (a·b)⁻¹ = b⁻¹·a⁻¹. To undo "rotate then flip", undo the flip first. An undo stack works this way.</li>
+<li><strong>No information is lost:</strong> if a·b = a·c then b = c. Each row of a group table lists every element exactly once.</li>
+<li><strong>Any sequence collapses to one element.</strong> However many moves you make, the net effect is a single element of the group. Store the element, not the history.</li>
+</ul>
+
+<h2>The 8 symmetries of a square</h2>
+<div data-widget="square"></div>
+<p>Image libraries do this: a chain of rotate and flip operations is reduced to one of 8 transforms before any pixel is touched. JPEG EXIF orientation tags use exactly these 8 values.</p>
+
+<h2>Look inside a few groups</h2>
+<div data-widget="cayley" data-group="D4"></div>
+<table>
+<tr><th>Group</th><th>What it is</th><th>Where it shows up</th></tr>
+<tr><td>Z<sub>n</sub></td><td>Addition mod n</td><td>Clock arithmetic, ring buffers, hash buckets</td></tr>
+<tr><td>Z₂ × Z₂ × …</td><td>Bit vectors under XOR</td><td>Parity, checksums, error-correcting codes</td></tr>
+<tr><td>S<sub>n</sub></td><td>All shuffles of n items</td><td>Sorting networks, permutation ciphers, card shuffling</td></tr>
+<tr><td>D<sub>n</sub></td><td>Symmetries of a regular n-gon</td><td>Image orientation, tiling, rotating UIs</td></tr>
+<tr><td>Q<sub>8</sub>, unit quaternions</td><td>i² = j² = k² = ijk = −1</td><td>3D rotation in games and robotics (quaternions)</td></tr>
+<tr><td>Elliptic-curve points</td><td>Point "addition" on a curve over a finite field</td><td>Signatures and key exchange (<a href="modular.html">crypto</a>)</td></tr>
+</table>
+
+<h2>Subgroups</h2>
+<p>A subgroup is a group inside a group: a subset closed under the operation and under undo. The rotations of a square, {e, r90, r180, r270}, form one. Lagrange's theorem says a subgroup's size always divides the group's size. In Z<sub>12</sub>, stepping by k visits 12 ÷ gcd(k, 12) positions:</p>
+<div data-widget="generators"></div>
+<p>This is why a ring buffer or a hash probe sequence that steps by k visits every slot only when gcd(k, table size) = 1. It is also why hash tables with prime sizes are common.</p>
+<div data-widget="subgroups" data-mode="lattice" data-group="D4"></div>
+
+<h2>Homomorphisms: maps that keep the structure</h2>
+<p>φ is a homomorphism if φ(a·b) = φ(a)·φ(b): combining then mapping gives the same result as mapping then combining. They let you do the work in whichever world is cheaper:</p>
+<ul>
+<li><code>log(a·b) = log a + log b</code>: multiplication becomes addition (slide rules, log-space probabilities in ML).</li>
+<li><code>x mod n</code>: compute with huge numbers by working with their remainders.</li>
+<li>Homomorphic encryption: compute on encrypted data, then decrypt to get the answer you would have computed on the plain data.</li>
+<li>Checksums such as CRC are linear over XOR, so checksum(a ⊕ b) = checksum(a) ⊕ checksum(b). This is used to update a checksum incrementally.</li>
+</ul>
+
+<div class="cheat"><b>Cheat sheet</b><ul>
+<li>Group = everything has an undo. Undo a sequence in reverse order.</li>
+<li>Any chain of group moves collapses to one element: store the net effect.</li>
+<li>Subgroup sizes divide the group size; step k covers everything iff gcd(k, n) = 1.</li>
+<li>Homomorphisms let you compute in a cheaper equivalent world.</li>
+</ul></div>
+<div class="tldr2"><b>In two sentences</b><p>A group is a set of moves you can combine and undo, like the 8 ways to turn and flip a square onto itself. Because every sequence of moves collapses to a single move, you can store, compare and undo net effects instead of whole histories.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+</body>
+</html>

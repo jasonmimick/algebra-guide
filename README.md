@@ -1,9 +1,16 @@
-# Abstract Algebra: an interactive companion
+# Algebra × CS: cliff notes on algebra for programmers
 
-A free, interactive guide to abstract algebra that follows the chapter order of
-Dummit & Foote's *Abstract Algebra*: groups, rings, modules, fields, Galois
-theory, plus categories and applications in software. Every widget computes
-its results in the browser: subgroup lattices, cosets and quotients,
-conjugacy classes, Sylow counts, finite fields, Smith normal form and more.
+Short, interactive notes on abstract algebra for working programmers. Each
+page starts from a problem you have in code and shows the algebra that
+answers it:
 
-Static site; open `index.html` or serve the folder with any web server.
+- monoid vs group: parallel reduce, undo, range queries
+- idempotence: retries, webhooks, upserts, HTTP methods
+- semilattices and CRDTs: sync without coordination
+- groups, quotients, invariants: symmetry, hashing, rotation-proof dedup
+- modular arithmetic: RSA, Diffie–Hellman, elliptic curves
+- semirings: one algorithm for shortest paths, bandwidth, reachability
+- finite fields: AES, QR codes, RAID-6
+- Galois theory and categories, one page each
+
+Live: https://jasonmimick.github.io/algebra-guide/ · v1 (textbook order): `/v1/`

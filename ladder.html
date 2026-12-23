@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The property ladder · Algebra × CS</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Combining things</p>
+<h1>The property ladder</h1>
+<p class="lede">Each step adds one rule. More rules means fewer operations qualify, but each one that does supports more optimisations.</p>
+
+<div class="problem"><b>The problem</b>You've written a custom merge function, combiner or reducer. Before you parallelise it, cache it, or run it on replicas, you need to know which rules it actually obeys.</div>
+
+<pre><code>Magma          combining two things gives a thing of the same kind
+  ↓ + associativity      → can batch and parallelise
+Semigroup
+  ↓ + identity           → has a safe empty value
+Monoid
+  ↓ + inverses           → can undo and subtract
+Group
+  ↓ + commutativity      → order doesn't matter
+Abelian group</code></pre>
+
+<h2>One example that stops at each step</h2>
+<table>
+<tr><th>Structure</th><th>Example</th><th>What fails next</th></tr>
+<tr><td>Not even a magma</td><td>Subtraction on {0, 1, 2, 3}</td><td>0 − 1 = −1 leaves the set</td></tr>
+<tr><td><strong>Magma</strong></td><td>Rock-paper-scissors "winner of"</td><td>(R vs P) vs S = S, but R vs (P vs S) = R</td></tr>
+<tr><td><strong>Semigroup</strong></td><td>"Keep the later one" (last write wins)</td><td>No value acts as "do nothing" from both sides</td></tr>
+<tr><td><strong>Monoid</strong></td><td>max; string concat; multiplication mod n</td><td>No undo</td></tr>
+<tr><td><strong>Group</strong></td><td>Shuffles; rotations and flips of a square</td><td>Order matters</td></tr>
+<tr><td><strong>Abelian group</strong></td><td>Addition; XOR</td><td>Top of the ladder</td></tr>
+</table>
+
+<div data-widget="tester" data-start="rps" data-title="Structure tester"></div>
+
+<h2>Branches off the ladder</h2>
+<p>Idempotence takes a different branch from inverses. Once a·a = a, nothing except the identity can have an inverse: if a·a⁻¹ = e and a·a = a, then a = e. So the structures that matter for sync and caching sit beside groups, not above them:</p>
+<table>
+<tr><th>Structure</th><th>Rules</th><th>Examples</th><th>Use</th></tr>
+<tr><td>Commutative monoid</td><td>assoc + identity + comm</td><td>Counter that only goes up, sum of non-negative numbers</td><td>Merging partial aggregates in any order</td></tr>
+<tr><td>Band</td><td>assoc + idempotent</td><td>"Keep the later one"</td><td>Last-write-wins registers</td></tr>
+<tr><td><strong>Semilattice</strong></td><td>assoc + comm + idempotent</td><td>max, min, set union, OR, "highest version wins"</td><td>CRDTs, retry-safe and order-safe merges (<a href="sync.html">sync</a>)</td></tr>
+<tr><td>Lattice</td><td>two semilattices, join ∨ and meet ∧</td><td>Sets with ∪ and ∩; permission levels</td><td>Access control, type systems, static analysis</td></tr>
+<tr><td>Quasigroup</td><td>every a·x = b has one solution, not associative</td><td>Sudoku grids (Latin squares)</td><td>Hash mixing, some ciphers</td></tr>
+</table>
+
+<h2>What each rule buys</h2>
+<table>
+<tr><th>Property</th><th>Optimisation it allows</th><th>What breaks without it</th></tr>
+<tr><td>Associative</td><td>Parallel reduce, batching, tree aggregation</td><td>Results depend on how the work was split</td></tr>
+<tr><td>Identity</td><td>Empty partitions, default values</td><td>Special cases for empty input</td></tr>
+<tr><td>Inverse</td><td>Undo, sliding windows, range queries by subtraction</td><td>Must recompute from scratch</td></tr>
+<tr><td>Commutative</td><td>Process messages in any order, merge replicas</td><td>Results depend on arrival order</td></tr>
+<tr><td>Idempotent</td><td>Retries, duplicate delivery, re-running pipelines</td><td>Double counting (<a href="idempotence.html">idempotence</a>)</td></tr>
+</table>
+
+<div class="cheat"><b>Cheat sheet</b><ul>
+<li>Check your combiner against five rules: associative, identity, inverse, commutative, idempotent.</li>
+<li>Inverse and idempotent exclude each other (except for the identity). Choose: undo, or retry safety.</li>
+<li>Associative + commutative + idempotent = semilattice = the merge rule for distributed state.</li>
+</ul></div>
+<div class="tldr2"><b>In two sentences</b><p>Algebraic structures are named after the rules they obey, and each rule makes a specific optimisation safe: batching, empty values, undo, reordering or retrying. Before you trust a merge or reduce function, check which rules it obeys; the name of the structure tells you what you can do with it.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+</body>
+</html>

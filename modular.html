@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modular arithmetic · Algebra × CS</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Two operations</p>
+<h1>Modular arithmetic: the algebra under crypto</h1>
+<p class="lede">Arithmetic mod n has two operations, + and ×. Adding is always reversible. Multiplying is reversible only for some numbers, and the gap between "easy to compute" and "hard to reverse" is what public-key cryptography is built on.</p>
+
+<div class="problem"><b>The problem</b>Two machines must agree on a secret key over a network anyone can read. Or you need signatures that anyone can check but only you can produce. Both rely on operations that are fast one way and infeasible to reverse, and modular arithmetic supplies them.</div>
+
+<h2>Z<sub>n</sub>: a ring</h2>
+<p>The integers mod n with + and × form a <strong>ring</strong>: + is an abelian group, × is a monoid, and × distributes over +. Every number has an additive undo (n − a). A multiplicative undo, written a⁻¹ with a·a⁻¹ ≡ 1, exists exactly when gcd(a, n) = 1. When n is prime, every nonzero number has one, and Z<sub>n</sub> is a <strong>field</strong>: you can divide.</p>
+<div data-widget="field"></div>
+
+<h2>Finding inverses: the extended Euclidean algorithm</h2>
+<p>To divide by a mod n, you need a⁻¹. The extended Euclidean algorithm finds s and t with s·a + t·n = gcd(a, n). If the gcd is 1, then s·a ≡ 1 (mod n), so s is the inverse. It takes about log(n) steps, even for 2048-bit numbers.</p>
+<div data-widget="euclid"></div>
+
+<h2>Diffie–Hellman key exchange</h2>
+<p>Everyone agrees on a prime p and a base g. Alice picks a secret a and publishes g<sup>a</sup> mod p. Bob picks a secret b and publishes g<sup>b</sup> mod p. Each raises the other's public number to their own secret, and both get g<sup>ab</sup>. An eavesdropper sees g<sup>a</sup> and g<sup>b</sup>, but recovering a from g<sup>a</sup> (the <strong>discrete logarithm</strong>) is infeasible for large p.</p>
+<pre><code>p, g = 23, 5                   # toy sizes; real ones are 2048+ bits, or elliptic curves
+a, b = 6, 15                   # private
+A, B = pow(g, a, p), pow(g, b, p)   # public: 8, 19
+assert pow(B, a, p) == pow(A, b, p) == 2   # shared secret</code></pre>
+<p>Only two facts are used: exponentiation is a homomorphism, g<sup>a+b</sup> = g<sup>a</sup>·g<sup>b</sup>, and (g<sup>a</sup>)<sup>b</sup> = (g<sup>b</sup>)<sup>a</sup>. Any group where exponentiation is fast and the discrete log is hard works the same way.</p>
+
+<h2>RSA</h2>
+<p>Pick primes p and q, and let n = pq. The numbers coprime to n form a group of size φ(n) = (p−1)(q−1). Lagrange's theorem says a<sup>φ(n)</sup> ≡ 1, so exponents work mod φ(n). Choose e, and compute d = e⁻¹ mod φ(n) with the extended Euclidean algorithm. Then (m<sup>e</sup>)<sup>d</sup> ≡ m: encrypt with e, decrypt with d. Computing d requires φ(n), which requires factoring n.</p>
+<pre><code>p, q = 61, 53; n = p*q                  # 3233
+phi = (p-1)*(q-1)                       # 3120
+e = 17; d = pow(e, -1, phi)             # 2753 (Python 3.8+ computes the modular inverse)
+c = pow(65, e, n)                       # encrypt 65 → 2790
+assert pow(c, d, n) == 65               # decrypt</code></pre>
+<p>Real implementations speed up decryption about 4× using the Chinese remainder theorem: compute mod p and mod q separately, then recombine.</p>
+<div data-widget="crt"></div>
+
+<h2>Elliptic curves</h2>
+<p>The points on a curve y² = x³ + ax + b over Z<sub>p</sub>, with a geometric "addition" of points, form an abelian group. Diffie–Hellman and signatures (ECDH, ECDSA, Ed25519) run in that group instead of in Z<sub>p</sub>. The best known attacks are much slower there, so a 256-bit curve gives about the security of 3072-bit RSA. That's why phones, smart cards and TLS default to curves.</p>
+
+<h2>Zero-knowledge proofs</h2>
+<p>Group structure also lets you prove you know a secret without revealing it. In a Schnorr proof, you prove you know x with y = g<sup>x</sup> by answering a random challenge in a way only someone who knows x could. Range proofs and BBS signatures extend this to statements like "this signed credential says I'm over 18", without revealing the birth date.</p>
+
+<div class="cheat"><b>Cheat sheet</b><ul>
+<li>a has an inverse mod n ⟺ gcd(a, n) = 1. Find it with extended Euclid (Python: <code>pow(a, -1, n)</code>).</li>
+<li>Z<sub>p</sub> for prime p is a field: you can divide by any nonzero number.</li>
+<li>Diffie–Hellman needs a group where exponentiation is fast and the discrete log is hard.</li>
+<li>RSA = Lagrange's theorem in the group of units mod pq; CRT speeds it up.</li>
+<li>Elliptic-curve groups give the same security with much smaller keys.</li>
+</ul></div>
+<div class="tldr2"><b>In two sentences</b><p>Arithmetic mod n lets you add, subtract and multiply in a finite world, and divide by any number that shares no factor with n. Raising to a power there is fast but undoing it is infeasible for large numbers, and key exchange, RSA and signatures are built on that one asymmetry.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quotients · Algebra × CS</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Symmetry</p>
+<h1>Quotients: mod, hashing and "treat these as the same"</h1>
+<p class="lede">A quotient is what you get when you decide some things count as equal, and the operation still makes sense afterwards. Clock arithmetic is the integers with every multiple of 12 treated as 0.</p>
+
+<div class="problem"><b>The problem</b>You bucket values by hash, compare strings case-insensitively, group timestamps by day, or shard users by <code>id mod N</code>. When does "do the arithmetic, then bucket" give the same answer as "bucket, then do the arithmetic"? When it does, you can work with the small buckets instead of the huge values.</div>
+
+<h2>Equivalence classes</h2>
+<p>An <strong>equivalence relation</strong> ~ is reflexive, symmetric and transitive. It splits a set into non-overlapping classes. "Same remainder mod 12", "same lowercase form" and "same calendar day" are all equivalence relations. The class of x is everything equivalent to x, and choosing one standard member to represent each class (a canonical form) is how you store and compare classes efficiently.</p>
+
+<h2>When the operation survives: cosets and normal subgroups</h2>
+<p>Inside a group, take a subgroup H. The <strong>cosets</strong> gH = {g·h : h ∈ H} split the group into equal-size pieces. The cosets become a smaller group, G/H, with (aH)·(bH) = (a·b)H, <strong>only if</strong> that product doesn't depend on which a and b you pick from each piece. This happens exactly when H is <strong>normal</strong>: the left and right cosets are the same.</p>
+<div data-widget="subgroups" data-group="D4"></div>
+<p class="small">Try ⟨r180⟩ in D4 (normal: the quotient is a valid smaller group) and ⟨h⟩ (not normal: left and right pieces differ, so the bucketed operation is not well defined).</p>
+
+<h2>The computer science version</h2>
+<table>
+<tr><th>Bucketing</th><th>Operation that survives</th><th>Operation that doesn't</th></tr>
+<tr><td>x mod n</td><td>+ and ×: (a + b) mod n depends only on a mod n and b mod n</td><td>Division, comparisons (&lt;), integer square root</td></tr>
+<tr><td>ASCII lowercase form of a string</td><td>Concatenation: lower(a + b) = lower(a) + lower(b)</td><td>Case-sensitive sorting or comparison</td></tr>
+<tr><td>Day of a timestamp</td><td>Counting or grouping events per day</td><td>Adding durations (adding 2 hours can change the day)</td></tr>
+<tr><td>Hash bucket</td><td>Equality tests on keys (equal keys get equal buckets)</td><td>Nearly everything else, by design</td></tr>
+</table>
+<p>The test is always the same: is f(a ⊕ b) determined by f(a) and f(b)? If yes, the operation passes to the quotient, and f is a homomorphism. If no, results computed on buckets will be wrong.</p>
+
+<h2>The first isomorphism theorem, in programming terms</h2>
+<p>If f is a homomorphism, then "the inputs, with everything f can't distinguish treated as equal" is the same as "the outputs f actually produces". In symbols: G / ker f ≅ image of f. Every structure-preserving summary of your data is a quotient, and every quotient is a structure-preserving summary.</p>
+<p>A practical consequence: to build a correct cache key or deduplication key for an operation, find the homomorphism. The key should keep exactly what the operation depends on, and nothing more.</p>
+
+<h2>Lagrange's theorem and its uses</h2>
+<p>Cosets have equal size, so a subgroup's size divides the group's size. Applied to multiplication mod a prime p, this gives Fermat's little theorem, a<sup>p−1</sup> ≡ 1 (mod p). That theorem underlies RSA and primality tests (<a href="modular.html">modular arithmetic</a>).</p>
+
+<div class="cheat"><b>Cheat sheet</b><ul>
+<li>Bucket → compute is safe only when the bucketing is a homomorphism for that operation.</li>
+<li>For groups, the condition is that the subgroup is normal.</li>
+<li>mod n respects + and ×, not division or ordering.</li>
+<li>Good cache and dedup keys keep exactly what the computation depends on.</li>
+</ul></div>
+<div class="tldr2"><b>In two sentences</b><p>A quotient treats certain things as equal and keeps only one representative per class, the way clock arithmetic keeps only the remainder mod 12. It works only when the operation gives the same answer whichever representative you pick, and checking that is how you know whether computing on buckets, hashes or remainders is safe.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+</body>
+</html>

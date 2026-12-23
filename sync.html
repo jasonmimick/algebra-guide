@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync without coordination · Algebra × CS</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Combining things</p>
+<h1>Sync without coordination</h1>
+<p class="lede">Phones, laptops and servers edit the same data offline, then exchange updates in whatever order the network allows. They end up agreeing exactly when the merge rule is a semilattice.</p>
+
+<div class="problem"><b>The problem</b>A notes app works offline on three devices. Each device makes changes, then syncs with whichever device it can reach, sometimes sending the same update twice. When the dust settles, every device must show the same data, with nothing lost and nothing counted twice. There is no central server deciding the order.</div>
+
+<h2>The rule</h2>
+<p>A merge function decides the result of combining two replicas' states. For every device to converge to the same state, regardless of sync order and duplicates, merge must be:</p>
+<ul>
+<li><strong>Associative</strong>: syncing A with (B with C) equals (A with B) with C.</li>
+<li><strong>Commutative</strong>: A merged into B equals B merged into A.</li>
+<li><strong>Idempotent</strong>: merging a state you already have changes nothing.</li>
+</ul>
+<p>That is a <strong>join-semilattice</strong>. Data types built this way are called <strong>CRDTs</strong> (conflict-free replicated data types). Each device's state can only move "up" in the semilattice order, and merging means taking the least upper bound (the join) of two states.</p>
+
+<h2>Try three merge rules</h2>
+<div data-widget="replicas"></div>
+<p>The two naive rules each fail one test. "Add" is not idempotent. "Max of the total" is ACI, but merges the wrong state. The working design changes <em>what is stored</em>: a count per device, so each device's contribution can be max-merged without losing anyone else's.</p>
+
+<h2>Common CRDTs</h2>
+<table>
+<tr><th>Type</th><th>State</th><th>Merge</th><th>Notes</th></tr>
+<tr><td>G-counter</td><td>one count per device</td><td>max per device</td><td>value = sum</td></tr>
+<tr><td>PN-counter</td><td>two G-counters (increments, decrements)</td><td>merge each</td><td>value = P − N; supports decrement</td></tr>
+<tr><td>G-set</td><td>set of items</td><td>union</td><td>can only grow</td></tr>
+<tr><td>OR-set</td><td>items tagged with unique ids, plus removed tags</td><td>union of both</td><td>supports remove and re-add</td></tr>
+<tr><td>LWW register</td><td>(value, timestamp)</td><td>keep higher timestamp</td><td>simple, but concurrent writes lose one value</td></tr>
+<tr><td>Sequence CRDTs (RGA, Fugue)</td><td>characters with unique, ordered ids</td><td>union with a total order</td><td>collaborative text editing</td></tr>
+</table>
+<p>Libraries such as Automerge and Yjs implement these for JSON-like documents and text.</p>
+
+<h2>Two ways to build them</h2>
+<ul>
+<li><strong>State-based</strong>: send the whole state; merge with a semilattice join. Duplicates and reordering are harmless by construction.</li>
+<li><strong>Operation-based</strong>: send only the operations, like "+1". These must commute (the operations form a commutative monoid or abelian group), and the network must deliver each one exactly once, typically by deduplicating on an operation id. That brings back the <a href="idempotence.html">idempotency key</a> from the database page.</li>
+</ul>
+
+<h2>Design checklist for a synced record</h2>
+<ol>
+<li>For each field, write down the merge rule.</li>
+<li>Check it is associative, commutative and idempotent.</li>
+<li>If it isn't, change what is stored (per-device counts, tagged sets, version numbers) until it is, or accept that a person resolves conflicts for that field.</li>
+</ol>
+
+<div class="cheat"><b>Cheat sheet</b><ul>
+<li>Replicas converge without coordination ⟺ merge is a semilattice join (associative, commutative, idempotent).</li>
+<li>When the obvious merge fails, store more: per-device counters, ids on set entries, versions.</li>
+<li>Operation-based sync needs commuting operations plus deduplication by id.</li>
+</ul></div>
+<div class="tldr2"><b>In two sentences</b><p>Devices that sync in any order, with repeats, end up agreeing exactly when their merge rule is associative, commutative and idempotent, which mathematicians call a semilattice. CRDTs are data structures designed so that every merge has those three properties.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+</body>
+</html>

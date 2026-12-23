@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semirings · Algebra × CS</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Two operations</p>
+<h1>Semirings: one algorithm, many graph problems</h1>
+<p class="lede">Shortest paths, maximum bandwidth, reachability and counting routes look like four algorithms. They are one algorithm, matrix "multiplication", run with four different pairs of operations. Any pair that obeys the semiring rules gives a correct result.</p>
+
+<div class="problem"><b>The problem</b>You need shortest routes in a road network, the best-bandwidth path in a data centre, which services can reach which (for a dependency graph or access control), and how many distinct paths exist. Writing and testing four separate algorithms is wasted effort if one implementation can be shared.</div>
+
+<h2>What a semiring is</h2>
+<p>A set with two operations, ⊕ ("choose between alternatives") and ⊗ ("chain steps together"), such that:</p>
+<ul>
+<li>⊕ is associative and commutative, with an identity 0̄ ("no route");</li>
+<li>⊗ is associative, with an identity 1̄ ("stay where you are");</li>
+<li>⊗ distributes over ⊕: a ⊗ (b ⊕ c) = (a ⊗ b) ⊕ (a ⊗ c);</li>
+<li>0̄ ⊗ a = 0̄: chaining with "no route" gives "no route".</li>
+</ul>
+<p>Unlike a ring, there's no subtraction. Distributivity is the important rule: it allows the best of all routes through a node to be computed from the best routes into it and out of it, which is the basis of dynamic programming.</p>
+
+<div data-widget="semiring"></div>
+
+<h2>The semiring table</h2>
+<table>
+<tr><th>⊕</th><th>⊗</th><th>0̄</th><th>1̄</th><th>Computes</th></tr>
+<tr><td>min</td><td>+</td><td>∞</td><td>0</td><td>Shortest paths (Floyd–Warshall, Bellman–Ford)</td></tr>
+<tr><td>max</td><td>min</td><td>0</td><td>∞</td><td>Widest path / maximum bottleneck bandwidth</td></tr>
+<tr><td>OR</td><td>AND</td><td>false</td><td>true</td><td>Reachability, transitive closure, permission inheritance</td></tr>
+<tr><td>+</td><td>×</td><td>0</td><td>1</td><td>Counting paths; probabilities summed over all paths (the forward algorithm)</td></tr>
+<tr><td>max</td><td>×</td><td>0</td><td>1</td><td>Most probable path (Viterbi: speech recognition, sequence tagging)</td></tr>
+<tr><td>max</td><td>+</td><td>−∞</td><td>0</td><td>Longest path in a DAG (critical path in project scheduling)</td></tr>
+<tr><td>∪</td><td>concatenate</td><td>∅</td><td>{""}</td><td>The set of all route descriptions (regular expressions from automata)</td></tr>
+</table>
+<p>Parsing works the same way: the CYK parsing algorithm, run over different semirings, answers "does this sentence parse?", "how many parses?" and "what is the most likely parse?".</p>
+
+<h2>Where the shared algorithm comes from</h2>
+<p>For an ordinary matrix product, (AB)<sub>ij</sub> = Σ<sub>m</sub> A<sub>im</sub> · B<sub>mj</sub>. Swap Σ for ⊕ and · for ⊗, and the entry of A<sup>k</sup> at (i, j) combines every route from i to j with exactly k hops. Summing I ⊕ A ⊕ … ⊕ A<sup>k</sup> covers every route with at most k hops. Distributivity makes it valid to combine partial routes as they are built, instead of listing every full route. Graph libraries such as GraphBLAS are built on this: one sparse matrix engine with the semiring as a parameter.</p>
+
+<div class="cheat"><b>Cheat sheet</b><ul>
+<li>Semiring = ⊕ for choosing, ⊗ for chaining, with ⊗ distributing over ⊕.</li>
+<li>Write the path algorithm once, generic over (⊕, ⊗, 0̄, 1̄); swap semirings to change the problem.</li>
+<li>(min, +) shortest, (max, min) bandwidth, (OR, AND) reachability, (+, ×) counting, (max, ×) Viterbi.</li>
+</ul></div>
+<div class="tldr2"><b>In two sentences</b><p>A semiring is a pair of operations, one for choosing between alternatives and one for chaining steps, where chaining distributes over choosing. Any pair with those properties plugs into the same matrix algorithm, so one implementation computes shortest paths, bandwidth, reachability, route counts and most-likely sequences.</p></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+</body>
+</html>
