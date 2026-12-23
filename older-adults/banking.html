@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How online banking stays private · The quiet math in daily life</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Everyday puzzle</p>
+<h1>How does online banking stay private?</h1>
+<div class="story"><b>The question</b>When you use your bank's website on public Wi-Fi in a café or a library, anyone nearby could, in principle, record everything your computer sends. Yet your details stay private. How can your computer and your bank agree on a secret code when anyone might be listening?</div>
+<p>Here is the method, with small numbers so you can follow it. Two people, Alice and Bob, each choose a private number and tell no one. Move the sliders to choose for them.</p>
+<div data-widget="dh"></div>
+<h2>What just happened</h2>
+<ol>
+<li>Everyone knows the public rules: the numbers 5 and 23.</li>
+<li>Alice and Bob each do a calculation with their own private number and announce the result out loud.</li>
+<li>Each then does a second calculation, using the other's announced number and their own private number.</li>
+<li>They both arrive at the same answer. That answer is their shared secret code, and it was never said out loud.</li>
+</ol>
+<p>Someone listening hears only the public numbers. To find the secret, they would have to work backwards to a private number. With 23 that takes a few tries. Real banks use numbers more than 600 digits long, and working backwards would take every computer in the world longer than the age of the universe.</p>
+<div class="rule"><b>The idea</b><p>Online security is built on calculations that are <strong>quick to do but practically impossible to undo</strong>. This one uses the same "go round and start again" arithmetic as the <a href="calendar.html">calendar page</a>, only with enormous numbers.</p></div>
+<p>The padlock symbol next to a web address in your browser means this has happened: your computer and the website have agreed on a secret code, and everything after that is scrambled with it.</p>
+<div class="tldr2"><b>In two sentences</b><p>Your computer and your bank each pick a private number, announce a calculated result, and combine what they hear with their own number, so both end up with the same secret code without ever sending it. It stays safe because the calculation is quick forwards but would take impossibly long to work backwards with the huge numbers banks use.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+<script src="assets/more.js"></script>
+</body>
+</html>

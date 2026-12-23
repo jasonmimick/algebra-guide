@@ -1,16 +1,17 @@
-# Algebra × CS: cliff notes on algebra for programmers
+# Algebra, for everyone
 
-Short, interactive notes on abstract algebra for working programmers. Each
-page starts from a problem you have in code and shows the algebra that
-answers it:
+The same ideas from abstract algebra, written for six different readers.
+Every edition is interactive: the widgets compute everything in your browser.
 
-- monoid vs group: parallel reduce, undo, range queries
-- idempotence: retries, webhooks, upserts, HTTP methods
-- semilattices and CRDTs: sync without coordination
-- groups, quotients, invariants: symmetry, hashing, rotation-proof dedup
-- modular arithmetic: RSA, Diffie–Hellman, elliptic curves
-- semirings: one algorithm for shortest paths, bandwidth, reachability
-- finite fields: AES, QR codes, RAID-6
-- Galois theory and categories, one page each
+Live: https://jasonmimick.github.io/algebra-guide/
 
-Live: https://jasonmimick.github.io/algebra-guide/ · v1 (textbook order): `/v1/`
+| Edition | Folder | Version |
+|---|---|---|
+| Middle school | `middle-school/` | v5 |
+| High school | `high-school/` | v4 |
+| College (CS students) | `college/` | v3 |
+| Working programmers | `programmers/` | v2 |
+| Textbook order (follows Dummit & Foote) | `textbook/` | v1 |
+| Older adults | `older-adults/` | v6 |
+
+Static site, no build step. Open `index.html` or serve the folder with any web server.

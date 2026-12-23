@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why was I charged twice? · The quiet math in daily life</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Everyday puzzle</p>
+<h1>Why was I charged twice?</h1>
+<div class="story"><b>The question</b>You're paying for something online. You press "Pay" and nothing seems to happen, so you press it again. A few days later your statement shows two charges. Was that your mistake? Not really. A well-built system should have protected you.</div>
+<p>Try it yourself. Press the Pay button several times, and watch what two different systems do with the same presses:</p>
+<div data-widget="doubleclick" data-plain="1"></div>
+<h2>What made the difference</h2>
+<p>System A treats every press as a new instruction: "take $20". System B treats a press as a statement of fact: "order 1042 has been paid". Saying a fact twice doesn't make it twice as true, so the second press changes nothing.</p>
+<div class="rule"><b>The idea</b><p>An action is <strong>safe to repeat</strong> when doing it twice has the same effect as doing it once. Mathematicians call such actions <strong>idempotent</strong>.</p></div>
+<table>
+<tr><th>Safe to repeat</th><th>Not safe to repeat</th></tr>
+<tr><td>pressing the lift (elevator) button</td><td>pressing a light switch</td></tr>
+<tr><td>"set the heating to 20°"</td><td>"turn the heating up 2°"</td></tr>
+<tr><td>"order number 1042 is paid"</td><td>"take $20 from my account"</td></tr>
+</table>
+<h2>What this means for you</h2>
+<ul>
+<li>If a payment page seems stuck, wait a minute before pressing again, and check your email for a confirmation first.</li>
+<li>Many shops and banks now use the order-number method, so a second press is ignored. If you are charged twice anyway, the bank can usually reverse the duplicate.</li>
+</ul>
+<div class="tldr2"><b>In two sentences</b><p>Some actions do the same thing whether you do them once or many times, like pressing a lift button, and mathematicians call them idempotent. Good payment systems treat each order as a fact with its own number, so pressing "Pay" twice can't charge you twice.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+<script src="assets/more.js"></script>
+</body>
+</html>

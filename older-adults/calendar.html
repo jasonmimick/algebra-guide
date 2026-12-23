@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What day will it be? · The quiet math in daily life</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<p class="chapter-label">Everyday puzzle</p>
+<h1>What day will it be?</h1>
+<div class="story"><b>The question</b>Your granddaughter's wedding is 100 days from today. What day of the week will that be? You could count on a calendar, page by page. There's a much quicker way, and it's the same method computers use.</div>
+<div data-widget="weekday"></div>
+<h2>The trick: only the leftover days count</h2>
+<p>Every 7 days, the week starts again. So whole weeks never change the day. To find the day 100 days from now:</p>
+<ol>
+<li>Take out the whole weeks: 100 days = 14 weeks and 2 days.</li>
+<li>Ignore the 14 weeks.</li>
+<li>Move forward just 2 days. If today is Tuesday, the answer is Thursday.</li>
+</ol>
+<p>This "go round and start again" arithmetic is the same arithmetic as a clock face, where 10 o'clock plus 5 hours is 3 o'clock. Mathematicians call it <strong>clock arithmetic</strong>.</p>
+<div class="rule"><b>Why birthdays move</b><p>A year has 365 days: 52 weeks and 1 day left over. So your birthday falls one weekday later each year, and two days later when a 29 February comes in between.</p></div>
+<p>Computers use clock arithmetic for anything that repeats: days of the week, the hours on a clock, and even the secret codes that protect your bank account (see <a href="banking.html">online banking</a>).</p>
+<div class="tldr2"><b>In two sentences</b><p>To find the day of the week some number of days ahead, take out the whole weeks and move forward only by the days left over. A year is 52 weeks and one day, which is why your birthday moves forward one weekday each year.</p></div>
+</main>
+<script src="assets/parts.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/cs.js"></script>
+<script src="assets/v3.js"></script>
+<script src="assets/more.js"></script>
+</body>
+</html>
